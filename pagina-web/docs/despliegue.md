@@ -146,13 +146,13 @@ curl -s -X POST 'http://orange-server/billetes/api/analyze?sample=dos-billetes&m
 Abrir `http://orange-server/billetes/` en el navegador. En la página:
 
 - El dispositivo debe decir **Orange Pi 4A**.
-- El selector de hilos debe ofrecer 1, 2 y 4 (cuota del contenedor), no 8.
+- El selector de hilos debe ofrecer 1, 2, 4 y 8 (cuota del contenedor); el default es 4.
 - La etapa `system` debe mostrar `cpu.max` = 8 CPU, `memory.max` ≈ 402.7 MB,
   temperatura y frecuencia si los montajes funcionaron.
 - Una imagen de 1600×1200 con INT8 a 4 hilos debe quedar en **≤ 450 ms
   totales** (inferencia de referencia: 266 ms).
 
-### 4.1 Resultado de la migración
+### 4.1 Resultado de la migración inicial (cuota 4 CPU)
 
 - Contenedor `billetes-lab` **healthy**, único contenedor en ejecución.
 - Caddy validó el Caddyfile y se aplicó con `systemctl restart caddy` (el
@@ -165,6 +165,37 @@ Abrir `http://orange-server/billetes/` en el navegador. En la página:
   206/402 MB; 52 °C.
 - `/anatomia` carga las 13 imágenes; la sonda de activaciones se puede apagar
   con la casilla.
+
+### 4.2 Cuota 8 CPU y funnel HTTPS (2026-11-30)
+
+El contenedor se recreó con `cpus: 8.0` y `ORT_THREADS=4` por defecto. La interfaz ofrece 1, 2, 4 y 8 hilos; el default es 4 porque 8 no es estable.
+
+Medición con `dos-billetes.jpg`, INT8 384, sonda apagada, corridas calientes:
+
+| Hilos | Inferencia | Total página | FPS página | Observación |
+|---:|---:|---:|---:|---|
+| 4 | 115–118 ms | 242–255 ms | 3.9–4.1 | Estable |
+| 8 | 104–199 ms | 229–343 ms | 2.9–4.4 | Alta varianza |
+
+El cuello de la página no es la cuota de CPU: con la sonda apagada, el render de artefactos y la decodificación siguen pesando. La sonda de activaciones agrega ~187 ms y el render ~80–90 ms con `features=0`.
+
+El funnel HTTPS no requiere `sudo` en la placa. Tailscale Funnel ya apunta a `127.0.0.1:8003`; un Caddy de usuario en `:8003` reenvía al Caddy del host en `:80`:
+
+```caddyfile
+{
+    admin off
+    auto_https off
+}
+:8003 {
+    reverse_proxy 127.0.0.1:80
+}
+```
+
+Se ejecuta con `/usr/bin/caddy run --config /home/david/billetes-funnel/Caddyfile` y se persiste con una línea `@reboot` en el crontab de `david`. URL pública:
+
+```text
+https://orange-server.tail3e4997.ts.net:8443/billetes/
+```
 
 ### 5. Rollback
 
