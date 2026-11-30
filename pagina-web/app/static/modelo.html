@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelo · Billetes</title>
+  <meta name="description" content="Ficha del detector YOLOv8n de billetes colombianos: arquitectura, métricas por clase, benchmark en la Orange Pi 4A y límites.">
+  <link rel="stylesheet" href="static/app.css?v=1.2.0">
+  <link rel="stylesheet" href="static/modelo.css?v=1.2.0">
+  <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href=".">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        Billetes <small>laboratorio de modelos</small>
+      </a>
+      <nav class="nav" aria-label="Secciones">
+        <a href=".">Pipeline</a>
+        <a href="anatomia">Anatomía</a>
+        <a href="modelo" aria-current="page">Modelo</a>
+      </nav>
+      <span class="live" id="live" data-state="up"><i></i><span id="live-text">en línea</span></span>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">Ficha · baseline congelado</p>
+          <h1>Qué hay adentro del detector.</h1>
+        </div>
+        <p class="intro-copy">
+          Tres exportaciones del mismo YOLOv8n entrenado con 14.261 imágenes:
+          <strong>FP32 640</strong> (referencia), <strong>INT8 640</strong> y el
+          <strong>INT8 384</strong> que corre por defecto en la placa. Una sola
+          pasada, una clase por ancla, sin un segundo clasificador y sin trucos:
+          el mismo grafo ONNX que se sirve en producción.
+        </p>
+      </section>
+
+      <section class="section" id="variantes">
+        <div class="section-head">
+          <h2>Tres variantes, un mismo grafo</h2>
+          <p>El optimizado cambia el formato numérico y el tamaño de entrada; los pesos son los del baseline.</p>
+        </div>
+        <div class="variants" id="m-variants"></div>
+      </section>
+
+      <section class="section" id="arquitectura">
+        <div class="section-head">
+          <h2>Arquitectura</h2>
+          <p>El mismo esqueleto a 640 o 384. La cabeza entrega coordenadas y clases en la misma salida.</p>
+        </div>
+        <div class="arch" aria-label="Arquitectura del modelo">
+          <div><span class="arch-k">Entrada</span><strong>640 / 384</strong><small>RGB · /255 · NCHW</small></div>
+          <div><span class="arch-k">Backbone</span><strong>CSPDarknet</strong><small>extracción de rasgos</small></div>
+          <div><span class="arch-k">Cuello</span><strong>PAN-FPN</strong><small>tres escalas</small></div>
+          <div><span class="arch-k">Cabeza</span><strong>3 salidas</strong><small>stride 8 · 16 · 32</small></div>
+          <div><span class="arch-k">Salida</span><strong>10 × 8.400 / 3.024</strong><small>4 cajas + 6 clases</small></div>
+        </div>
+        <div class="kv kv--model" id="m-arch-meta"></div>
+        <div class="callout model-callout">
+          <strong>No hay un segundo clasificador.</strong> Cada ancla (8.400 a 640,
+          3.024 a 384) emite cuatro distancias de caja y seis sigmoides
+          independientes. La clase es el argmax de esas seis; no se recorta el
+          billete ni se pasa por otra red.
+        </div>
+      </section>
+
+      <section class="section" id="precision">
+        <div class="section-head">
+          <h2>Precisión por denominación</h2>
+          <p>Test se evaluó una sola vez con el modelo final; el 640 se elige con validación.</p>
+        </div>
+        <div class="split-model">
+          <div>
+            <div class="class-bars" id="m-classes"></div>
+            <p class="note note--tight" id="m-classes-note"></p>
+          </div>
+          <div>
+            <table class="table">
+              <caption class="sr-only">mAP50-95 por clase en validación y prueba</caption>
+              <thead>
+                <tr><th>Clase</th><th>FP32 val</th><th>FP32 test</th><th>INT8 384 test</th></tr>
+              </thead>
+              <tbody id="m-metrics"></tbody>
+            </table>
+            <div class="kv kv--model" id="m-global"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="placa">
+        <div class="section-head">
+          <h2>En la Orange Pi 4A</h2>
+          <p>20 calentamientos + 100 corridas; el 384 se midió con el contenedor web activo.</p>
+        </div>
+        <div class="bench-chart" id="m-bench-chart" aria-label="Latencia mediana por configuración"></div>
+        <table class="table">
+          <caption class="sr-only">Benchmark de latencia en la Orange Pi 4A</caption>
+          <thead>
+            <tr><th>Modelo</th><th>Hilos</th><th>Mediana</th><th>p95</th><th>p99</th><th>FPS</th><th>RSS</th><th>Temp.</th></tr>
+          </thead>
+          <tbody id="m-bench"></tbody>
+        </table>
+        <div class="callout model-callout">
+          <strong>El INT8 depende de la ISA y la resolución manda.</strong> En la A55
+          con <code>asimddp</code> el INT8 gana; a 384 el tensor de entrada baja de
+          4,9 MB a 1,77 MB y la latencia cae a ~117 ms a 4 hilos, frente a 511 ms del
+          FP32 640. En este PC x86 el INT8 también fue más lento que el FP32: la tabla
+          vive en la placa, no en el portátil.
+        </div>
+      </section>
+
+      <section class="section" id="cuantizacion">
+        <div class="section-head">
+          <h2>Cuantización INT8</h2>
+          <p>QDQ con calibración de train. El archivo se reduce 73 % y el mAP se mide, no se supone.</p>
+        </div>
+        <div class="split-model">
+          <div class="kv" id="m-int8-kv"></div>
+          <div>
+            <div class="class-bars" id="m-ops"></div>
+            <p class="note note--tight">
+              <strong>Dos exportaciones INT8.</strong> La de 640 (100 imágenes de
+              calibración) queda como comparación; la de 384 (300 imágenes) es la que
+              corre en la placa. Ambas usan QDQ con pesos simétricos y activaciones
+              asimétricas; el grafo crece en nodos DequantizeLinear/QuantizeLinear
+              porque el DFL y las salidas se quedan en FP32.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="entrenamiento">
+        <div class="section-head">
+          <h2>Entrenamiento y dataset</h2>
+          <p>Un solo T4, presupuesto fijo de 50 épocas, sin reentrenar después.</p>
+        </div>
+        <div class="split-model">
+          <table class="table">
+            <caption class="sr-only">Hiperparámetros de entrenamiento</caption>
+            <tbody id="m-train"></tbody>
+          </table>
+          <div class="kv" id="m-dataset"></div>
+        </div>
+      </section>
+
+      <section class="section" id="limites">
+        <div class="section-head">
+          <h2>Lo que el modelo no hace</h2>
+          <p>Los límites importan tanto como las métricas.</p>
+        </div>
+        <ul class="limits" id="m-limits"></ul>
+      </section>
+
+      <section class="section" id="hashes">
+        <div class="section-head">
+          <h2>Artefactos congelados</h2>
+          <p>Los hashes los verifica el servidor al arrancar; si cambian, no levanta.</p>
+        </div>
+        <table class="table">
+          <caption class="sr-only">Hashes de los modelos</caption>
+          <thead><tr><th>Archivo</th><th>Tamaño</th><th>SHA-256</th></tr></thead>
+          <tbody id="m-hashes"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span id="m-footer-left">YOLOv8n · 6 denominaciones</span>
+      <span id="m-footer-right">cargando…</span>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="wrap"><p class="error-box">Esta ficha necesita JavaScript para leer el registro del modelo.</p></div>
+  </noscript>
+  <script src="static/shared.js?v=1.2.0"></script>
+  <script src="static/modelo.js?v=1.2.0"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "bits": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+  ],
+  "policy_int": 508,
+  "path": "experiments/opt/b2/res384/mixed/head_fp32.onnx",
+  "size_mb": 6.06,
+  "nodes": 503,
+  "conv": 64,
+  "quantize_linear": 90,
+  "dequantize_linear": 180,
+  "qlinearconv": 0,
+  "excluded": 188
+}

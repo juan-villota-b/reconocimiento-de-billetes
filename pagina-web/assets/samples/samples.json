@@ -1,0 +1,213 @@
+{
+  "source": "dataset/billetes_det_v1 (split test) + foto real",
+  "note": "Una muestra por denominación, la caja más grande y centrada.",
+  "samples": [
+    {
+      "id": "100000",
+      "file": "100000.jpg",
+      "caption": "Cien mil pesos",
+      "short": "100.000",
+      "class_id": 0,
+      "class_name": "100000",
+      "split": "test",
+      "size": [
+        640,
+        640
+      ],
+      "source": "2022-12-06_00-23-32_jpg.rf.a95967e01ac304b8ad3933a128593e45.jpg",
+      "boxes": [
+        {
+          "class_id": 0,
+          "class_name": "100000",
+          "xyxy": [
+            19.0,
+            53.3,
+            615.0,
+            640.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5000",
+      "file": "5000.jpg",
+      "caption": "Cinco mil pesos",
+      "short": "5.000",
+      "class_id": 1,
+      "class_name": "5000",
+      "split": "test",
+      "size": [
+        640,
+        640
+      ],
+      "source": "IMG_20231013_173523_1_jpg.rf.4871da1181c0f0b5239ab8b8c7dab1f0.jpg",
+      "boxes": [
+        {
+          "class_id": 1,
+          "class_name": "5000",
+          "xyxy": [
+            0.0,
+            0.0,
+            640.0,
+            640.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "50000",
+      "file": "50000.jpg",
+      "caption": "Cincuenta mil pesos",
+      "short": "50.000",
+      "class_id": 2,
+      "class_name": "50000",
+      "split": "test",
+      "size": [
+        640,
+        640
+      ],
+      "source": "DSCN1940_JPG.rf.3e4c85c609fb86e7c0ca5f6f4c12e3f6.jpg",
+      "boxes": [
+        {
+          "class_id": 2,
+          "class_name": "50000",
+          "xyxy": [
+            0.0,
+            0.0,
+            640.0,
+            640.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10000",
+      "file": "10000.jpg",
+      "caption": "Diez mil pesos",
+      "short": "10.000",
+      "class_id": 3,
+      "class_name": "10000",
+      "split": "test",
+      "size": [
+        640,
+        640
+      ],
+      "source": "20231011_152722_jpg.rf.a3a535b6f4042e4241b752ba728ded60.jpg",
+      "boxes": [
+        {
+          "class_id": 3,
+          "class_name": "10000",
+          "xyxy": [
+            0.0,
+            0.0,
+            640.0,
+            640.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2000",
+      "file": "2000.jpg",
+      "caption": "Dos mil pesos",
+      "short": "2.000",
+      "class_id": 4,
+      "class_name": "2000",
+      "split": "test",
+      "size": [
+        640,
+        640
+      ],
+      "source": "2022-12-05_15-55-12_jpg.rf.e333373c02b5566d88d4fa2438f10ad0.jpg",
+      "boxes": [
+        {
+          "class_id": 4,
+          "class_name": "2000",
+          "xyxy": [
+            0.0,
+            0.0,
+            640.0,
+            640.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20000",
+      "file": "20000.jpg",
+      "caption": "Veinte mil pesos",
+      "short": "20.000",
+      "class_id": 5,
+      "class_name": "20000",
+      "split": "test",
+      "size": [
+        640,
+        640
+      ],
+      "source": "DSCN2172_JPG.rf.032e4a23e213ec363625a1cd72c89ec2.jpg",
+      "boxes": [
+        {
+          "class_id": 5,
+          "class_name": "20000",
+          "xyxy": [
+            0.0,
+            0.0,
+            640.0,
+            640.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dos-billetes",
+      "file": "dos-billetes.jpg",
+      "caption": "Dos denominaciones en la misma escena",
+      "short": "Dos billetes",
+      "class_id": null,
+      "class_name": null,
+      "split": "test",
+      "size": [
+        640,
+        640
+      ],
+      "source": "IMG_20231001_162046_jpg.rf.1a01945c9e7163d2d86448d3407197b2.jpg",
+      "boxes": [
+        {
+          "class_id": 0,
+          "class_name": "100000",
+          "xyxy": [
+            34.0,
+            28.0,
+            466.0,
+            411.0
+          ]
+        },
+        {
+          "class_id": 1,
+          "class_name": "5000",
+          "xyxy": [
+            129.0,
+            305.0,
+            637.0,
+            640.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foto-real",
+      "file": "foto-real.jpg",
+      "caption": "Foto real",
+      "short": "Foto real",
+      "class_id": null,
+      "class_name": null,
+      "split": "external",
+      "size": [
+        1600,
+        1200
+      ],
+      "source": "hola2.jpeg",
+      "boxes": []
+    }
+  ]
+}

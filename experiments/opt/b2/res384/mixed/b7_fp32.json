@@ -1,0 +1,22 @@
+{
+  "bits": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1
+  ],
+  "policy_int": 507,
+  "path": "experiments/opt/b2/res384/mixed/b7_fp32.onnx",
+  "size_mb": 5.38,
+  "nodes": 573,
+  "conv": 64,
+  "quantize_linear": 112,
+  "dequantize_linear": 228,
+  "qlinearconv": 0,
+  "excluded": 175
+}

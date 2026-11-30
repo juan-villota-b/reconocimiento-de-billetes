@@ -1,0 +1,94 @@
+{
+  "device": "Orange Pi 4A (Allwinner T527, 8x Cortex-A55)",
+  "runtime": "ONNX Runtime 1.32.0 CPUExecutionProvider",
+  "protocol": "batch 1, 20 warmup + 100 runs, contenedores detenidos, enfriamiento 120 s entre bloques",
+  "runs": [
+    {
+      "file": "results/pi_bench/pi_billetes_fp32_t4_c4-7.json",
+      "model": "billetes_yolov8n.onnx",
+      "threads": 4,
+      "cpus": "4-7",
+      "median_ms": 511.33,
+      "p95_ms": 516.28,
+      "p99_ms": 520.79,
+      "min_ms": 498.94,
+      "max_ms": 520.79,
+      "fps_median": 1.96,
+      "rss_mb": 127.8,
+      "temp_max_c": 69.09,
+      "load_before": "[0.62, 0.92, 0.47]"
+    },
+    {
+      "file": "results/pi_bench/pi_billetes_fp32_t8_c0-7.json",
+      "model": "billetes_yolov8n.onnx",
+      "threads": 8,
+      "cpus": "0-7",
+      "median_ms": 376.26,
+      "p95_ms": 393.11,
+      "p99_ms": 498.03,
+      "min_ms": 375.01,
+      "max_ms": 498.03,
+      "fps_median": 2.66,
+      "rss_mb": 127.8,
+      "temp_max_c": 76.44,
+      "load_before": "[0.24, 0.19, 0.13]"
+    },
+    {
+      "file": "results/pi_bench/pi_billetes_int8_t4_c4-7.json",
+      "model": "billetes_yolov8n_int8.onnx",
+      "threads": 4,
+      "cpus": "4-7",
+      "median_ms": 265.82,
+      "p95_ms": 266.74,
+      "p99_ms": 271.46,
+      "min_ms": 255.24,
+      "max_ms": 271.46,
+      "fps_median": 3.76,
+      "rss_mb": 134.6,
+      "temp_max_c": 66.3,
+      "load_before": "[0.43, 1.12, 0.87]"
+    },
+    {
+      "file": "results/pi_bench/pi_billetes_int8_t8_c0-7.json",
+      "model": "billetes_yolov8n_int8.onnx",
+      "threads": 8,
+      "cpus": "0-7",
+      "median_ms": 220.44,
+      "p95_ms": 297.85,
+      "p99_ms": 455.23,
+      "min_ms": 219.61,
+      "max_ms": 455.23,
+      "fps_median": 4.54,
+      "rss_mb": 133.8,
+      "temp_max_c": 75.47,
+      "load_before": "[0.5, 1.23, 0.82]"
+    },
+    {
+      "file": "results/pi_bench/pi_billetes_pruned10_fp32_t8_c0-7.json",
+      "model": "billetes_yolov8n_pruned10.onnx",
+      "threads": 8,
+      "cpus": "0-7",
+      "median_ms": 318.71,
+      "p95_ms": 694.11,
+      "p99_ms": 762.49,
+      "min_ms": 317.35,
+      "max_ms": 762.49,
+      "fps_median": 3.14,
+      "rss_mb": 119.4,
+      "temp_max_c": 78.33,
+      "load_before": "[0.3, 0.95, 0.6]"
+    }
+  ],
+  "comparison": {
+    "fp32_t8_reduction_vs_t4_pct": -26.4,
+    "int8_t8_reduction_vs_fp32_t8_pct": -41.4,
+    "int8_t4_reduction_vs_fp32_t4_pct": -48.0,
+    "int8_t8_reduction_vs_int8_t4_pct": -17.1,
+    "int8_size_reduction_pct": 72.0
+  },
+  "notes": [
+    "FP32 e INT8 son el modelo de billetes entrenado y su PTQ; el podado 10% es un smoke test sin fine-tuning.",
+    "El podado de humo se exporto con 6 salidas (mapas intermedios); su p95 no es comparable con los demas.",
+    "La placa hace throttling; temp_max y frecuencia estan en cada JSON."
+  ]
+}

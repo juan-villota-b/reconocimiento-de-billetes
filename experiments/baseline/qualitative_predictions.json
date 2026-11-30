@@ -1,0 +1,62 @@
+[
+  {
+    "true_class_id": "0",
+    "true_name": "100000",
+    "detections": [
+      [
+        "100000",
+        0.91
+      ]
+    ]
+  },
+  {
+    "true_class_id": "1",
+    "true_name": "5000",
+    "detections": [
+      [
+        "5000",
+        0.912
+      ]
+    ]
+  },
+  {
+    "true_class_id": "2",
+    "true_name": "50000",
+    "detections": [
+      [
+        "50000",
+        0.943
+      ]
+    ]
+  },
+  {
+    "true_class_id": "3",
+    "true_name": "10000",
+    "detections": [
+      [
+        "10000",
+        0.96
+      ]
+    ]
+  },
+  {
+    "true_class_id": "4",
+    "true_name": "2000",
+    "detections": [
+      [
+        "2000",
+        0.974
+      ]
+    ]
+  },
+  {
+    "true_class_id": "5",
+    "true_name": "20000",
+    "detections": [
+      [
+        "20000",
+        0.953
+      ]
+    ]
+  }
+]

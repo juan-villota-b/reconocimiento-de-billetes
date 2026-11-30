@@ -1,0 +1,98 @@
+{
+  "source_model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/models/baseline/billetes_yolov8n_best.pt",
+  "source_sha256": "ef2fa9d6d482815621991708a1feccf248690671bf55eccdf73bf1fc8c69de93",
+  "pruning_ratio": 0.1,
+  "round_to": 1,
+  "data": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/dataset/billetes_det_v1/data.yaml",
+  "split": "val",
+  "imgsz": 640,
+  "before": {
+    "macs": 4351858400,
+    "params": 3139218
+  },
+  "c2f_v2_max_abs_diff": 0.00018310546875,
+  "num_groups": 45,
+  "forward_ok": true,
+  "after_prune": {
+    "macs": 3750518800,
+    "params": 2635475,
+    "param_ratio": 0.8395,
+    "mac_ratio": 0.8618
+  },
+  "metrics": {
+    "map50_95": 0.0024050666652917713,
+    "map50": 0.009025095082242696,
+    "precision": 0.18438205258774468,
+    "recall": 0.062439961575408265,
+    "per_class": {
+      "100000": {
+        "map50_95": 0.014430399991750628,
+        "ap50": 0.054150570493456174,
+        "precision": 0.10629231552646821,
+        "recall": 0.3746397694524496
+      },
+      "5000": {
+        "map50_95": 0.0,
+        "ap50": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "50000": {
+        "map50_95": 0.0,
+        "ap50": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "10000": {
+        "map50_95": 0.0,
+        "ap50": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "2000": {
+        "map50_95": 0.0,
+        "ap50": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "20000": {
+        "map50_95": 0.0,
+        "ap50": 0.0,
+        "precision": 1.0,
+        "recall": 0.0
+      }
+    }
+  },
+  "onnx": {
+    "path": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/experiments/opt/pruned10/billetes_yolov8n_pruned10.onnx",
+    "mb": 10.74,
+    "inputs": [
+      [
+        "images",
+        [
+          1,
+          3,
+          640,
+          640
+        ]
+      ]
+    ],
+    "outputs": [
+      [
+        "output0",
+        [
+          1,
+          10,
+          8400
+        ]
+      ]
+    ]
+  },
+  "onnx_parity_max_abs": 0.00091552734375,
+  "ort_pc": {
+    "median_ms": 38.92,
+    "p95_ms": 42.36,
+    "min_ms": 36.81,
+    "max_ms": 44.18
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "model": "experiments/opt/b2/res384/mixed/b7_fp32.onnx",
+  "size_mb": 5.38,
+  "input_shape": [
+    1,
+    3,
+    384,
+    384
+  ],
+  "threads": 8,
+  "warmup": 20,
+  "runs": 100,
+  "load_ms": 67.9,
+  "median_ms": 23.04,
+  "p95_ms": 24.27,
+  "min_ms": 22.13,
+  "max_ms": 34.01,
+  "rss_peak_mb": 100.7
+}

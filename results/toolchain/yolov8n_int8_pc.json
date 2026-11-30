@@ -1,0 +1,220 @@
+{
+  "model": "yolov8n_int8.onnx",
+  "model_bytes": 3599001,
+  "ort": "1.32.0",
+  "providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "threads": 8,
+  "cpus_requested": "0-7",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "input": {
+    "name": "images",
+    "shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "type": "tensor(float)"
+  },
+  "outputs": [
+    {
+      "name": "output0",
+      "shape": [
+        1,
+        84,
+        8400
+      ]
+    }
+  ],
+  "load_ms": 55.4,
+  "warmup": 20,
+  "runs": 100,
+  "median_ms": 51.07,
+  "mean_ms": 51.25,
+  "p95_ms": 52.3,
+  "p99_ms": 57.72,
+  "min_ms": 50.41,
+  "max_ms": 57.72,
+  "stdev_ms": 0.93,
+  "fps_median": 19.58,
+  "rss_after_warmup_kb": 141076,
+  "rss_peak_kb": 141204,
+  "rss_peak_mb": 137.9,
+  "rss_current_mb": 138.6,
+  "temp_before": {
+    "acpitz": 62.0,
+    "INT3400 Thermal": 20.0,
+    "TCPU": 74.0,
+    "TCPU_PCI": 74.0,
+    "x86_pkg_temp": 74.0,
+    "SEN1": 62.05,
+    "SEN2": 56.05,
+    "SEN3": 0.05,
+    "SEN4": 0.05,
+    "SEN5": 0.05,
+    "SEN6": 54.05,
+    "SEN7": 40.05,
+    "SEN8": 35.05
+  },
+  "temp_after": {
+    "acpitz": 85.0,
+    "INT3400 Thermal": 20.0,
+    "TCPU": 85.0,
+    "TCPU_PCI": 84.0,
+    "x86_pkg_temp": 84.0,
+    "SEN1": 62.05,
+    "SEN2": 60.05,
+    "SEN3": 0.05,
+    "SEN4": 0.05,
+    "SEN5": 0.05,
+    "SEN6": 54.05,
+    "SEN7": 40.05,
+    "SEN8": 35.05
+  },
+  "freq_before": {
+    "policy0": {
+      "cur_khz": 3800038,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy1": {
+      "cur_khz": 3800000,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy10": {
+      "cur_khz": 2308205,
+      "max_khz": 3400000,
+      "governor": "powersave"
+    },
+    "policy11": {
+      "cur_khz": 1112828,
+      "max_khz": 3400000,
+      "governor": "powersave"
+    },
+    "policy2": {
+      "cur_khz": 1211952,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy3": {
+      "cur_khz": 2296872,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy4": {
+      "cur_khz": 3070582,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy5": {
+      "cur_khz": 400000,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy6": {
+      "cur_khz": 462023,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy7": {
+      "cur_khz": 400000,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy8": {
+      "cur_khz": 502070,
+      "max_khz": 3400000,
+      "governor": "powersave"
+    },
+    "policy9": {
+      "cur_khz": 401112,
+      "max_khz": 3400000,
+      "governor": "powersave"
+    }
+  },
+  "freq_after": {
+    "policy0": {
+      "cur_khz": 2699972,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy1": {
+      "cur_khz": 2700000,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy10": {
+      "cur_khz": 1264050,
+      "max_khz": 3400000,
+      "governor": "powersave"
+    },
+    "policy11": {
+      "cur_khz": 505109,
+      "max_khz": 3400000,
+      "governor": "powersave"
+    },
+    "policy2": {
+      "cur_khz": 2700000,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy3": {
+      "cur_khz": 2700054,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy4": {
+      "cur_khz": 2699972,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy5": {
+      "cur_khz": 2700000,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy6": {
+      "cur_khz": 2700000,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy7": {
+      "cur_khz": 2700000,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy8": {
+      "cur_khz": 1673375,
+      "max_khz": 3400000,
+      "governor": "powersave"
+    },
+    "policy9": {
+      "cur_khz": 748857,
+      "max_khz": 3400000,
+      "governor": "powersave"
+    }
+  },
+  "load_before": [
+    5.13,
+    1.94,
+    1.44
+  ],
+  "load_after": [
+    5.36,
+    2.04,
+    1.48
+  ]
+}

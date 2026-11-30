@@ -1,0 +1,17 @@
+{
+  "input": [
+    "images"
+  ],
+  "output": [
+    "output0"
+  ],
+  "output_shape": [
+    1,
+    10,
+    8400
+  ],
+  "median_ms": 65.7,
+  "p95_ms": 72.42,
+  "nodes": 606,
+  "size_mb": 3.58
+}

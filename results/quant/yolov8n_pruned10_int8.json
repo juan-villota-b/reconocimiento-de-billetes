@@ -1,0 +1,28 @@
+{
+  "source": "results/toolchain/yolov8n_pruned10.onnx",
+  "output": "results/quant/yolov8n_pruned10_int8.onnx",
+  "preprocess_ok": true,
+  "calib_images": 200,
+  "size_mb": 2.97,
+  "nodes": 657,
+  "op_types_top": {
+    "DequantizeLinear": 274,
+    "QuantizeLinear": 131,
+    "Conv": 72,
+    "Sigmoid": 66,
+    "Mul": 66,
+    "Concat": 17,
+    "Add": 8,
+    "Reshape": 8,
+    "MaxPool": 6,
+    "Resize": 2,
+    "Slice": 2,
+    "Sub": 2,
+    "Transpose": 1,
+    "Softmax": 1,
+    "Div": 1
+  },
+  "quantize_linear": 131,
+  "dequantize_linear": 274,
+  "qlinearconv": 0
+}

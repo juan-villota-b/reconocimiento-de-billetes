@@ -1,0 +1,164 @@
+=== SUDO ===
+sudo: a password is required
+SUDO_NO
+=== NPU NODES ===
+drwxr-xr-x 3 root root         140 Nov 25 18:56 input
+/sys/devices/platform/7001400.power-management/7001400.power-management:power-controller/consumer:platform:7122000.npu
+/sys/devices/platform/7001400.power-management/7001400.power-management:power-controller/consumer:platform:0.pd-npu-test
+/sys/devices/platform/soc@3000000/2001000.ccu/consumer:platform:7122000.npu
+/sys/devices/platform/soc@3000000/7102000.mcu_ccu/consumer:platform:7122000.npu
+/sys/devices/platform/soc@3000000/7122000.npu
+/sys/devices/platform/soc@3000000/0.pd-npu-test
+/sys/devices/platform/soc@3000000/2009800.lradc/input
+/sys/devices/platform/soc@3000000/2009800.lradc/input/input0
+/sys/devices/platform/soc@3000000/soc@3000000:codec_mach/sound/card0/input3
+/sys/devices/platform/soc@3000000/soc@3000000:npu-opp-table
+/sys/devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-0036/consumer:platform:7122000.npu
+/sys/devices/virtual/devlink/i2c:6-0036--platform:7122000.npu
+/sys/devices/virtual/devlink/platform:2001000.ccu--platform:7122000.npu
+/sys/devices/virtual/devlink/regulator:regulator.10--platform:7122000.npu
+/sys/devices/virtual/devlink/platform:7001400.power-management:power-controller--platform:7122000.npu
+/sys/devices/virtual/devlink/platform:7001400.power-management:power-controller--platform:0.pd-npu-test
+/sys/devices/virtual/devlink/platform:7102000.mcu_ccu--platform:7122000.npu
+=== NPU INTERRUPTS ===
+=== DT NPU ===
+=== DMESG (may fail) ===
+=== KERN LOG ===
+README
+alternatives.log
+apt
+auth.log
+bootstrap.log
+btmp
+caddy
+chrony
+cron.log
+dpkg.log
+=== DRM render ===
+total 0
+drwxr-xr-x 2 root root        100 Nov 25 18:56 by-path
+crw-rw---- 1 root video  226,   0 Nov 25 18:56 card0
+crw-rw---- 1 root video  226,   1 Nov 25 18:56 card1
+crw-rw-rw- 1 root render 226, 128 Nov 25 18:56 renderD128
+DRIVER=panfrost
+OF_NAME=gpu
+OF_FULLNAME=/soc@3000000/gpu@1800000
+OF_TYPE=gpu
+OF_COMPATIBLE_0=arm,mali-valhall
+OF_COMPATIBLE_N=1
+MODALIAS=of:NgpuTgpuCarm,mali-valhall
+=== GPU CL INFO ===
+=== CPU FEATURES DETAIL ===
+     24 asimd
+      8 asimddp
+      8 crc32
+=== CONTAINERS DETAIL ===
+--- tam-rag ---
+restart=unless-stopped limits: cpu=1500000000 mem=805306368 cpuset= | health=healthy | started=2026-11-27T00:32:30.596732444Z | compose_project=tam-labs service=tam-rag workdir=/srv/apps/tam-labs
+bind /srv/apps/tam-labs/data -> /data (rw=true)
+
+--- tam-labs ---
+restart=unless-stopped limits: cpu=1500000000 mem=268435456 cpuset= | health=healthy | started=2026-11-26T23:32:46.057078524Z | compose_project=tam-labs service=tam-labs workdir=/srv/apps/tam-labs
+
+--- tam-db ---
+restart=unless-stopped limits: cpu=1000000000 mem=536870912 cpuset= | health=healthy | started=2026-11-26T22:53:13.585403332Z | compose_project=tam-labs service=tam-db workdir=/srv/apps/tam-labs
+bind /srv/apps/tam-labs/pgdata -> /var/lib/postgresql/data (rw=true)
+
+=== COMPOSE FILE ===
+services:
+  tam-db:
+    image: pgvector/pgvector:pg17
+    container_name: tam-db
+    restart: unless-stopped
+    env_file:
+      - ./db.env
+    environment:
+      PGDATA: /var/lib/postgresql/data/pgdata
+    command:
+      - postgres
+      - -c
+      - shared_buffers=128MB
+      - -c
+      - effective_cache_size=512MB
+      - -c
+      - work_mem=16MB
+      - -c
+      - maintenance_work_mem=64MB
+      - -c
+      - max_connections=20
+      - -c
+      - wal_compression=on
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+    networks:
+      - tamnet
+    shm_size: "256mb"
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1.0
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+  tam-rag:
+    image: tam-rag:1.5.0
+    build:
+      context: ./rag-service
+    container_name: tam-rag
+    restart: unless-stopped
+    env_file:
+      - ./rag.env
+    environment:
+      RAG_DATA_DIR: /data
+    volumes:
+      - ./data:/data
+    networks:
+      - tamnet
+    mem_limit: 768m
+    memswap_limit: 768m
+    cpus: 1.5
+    depends_on:
+      tam-db:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/live', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+=== DISK DOCKER USAGE ===
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          19        3         1.841GB   805.1MB (43%)
+Containers      3         3         1.274MB   0B (0%)
+Local Volumes   0         0         0B        0B
+Build Cache     75        0         2.613GB   1.551GB
+=== EMMC INFO ===
+SD32G
+SD
+0x00009f
+0x5449
+0x92c002b9
+04/2023
+61120512
+=== EMMC SPEED TEST (read-only, 256MB) ===
+dd: failed to open '/dev/mmcblk1': Permission denied
+=== MEMORY PRESSURE ===

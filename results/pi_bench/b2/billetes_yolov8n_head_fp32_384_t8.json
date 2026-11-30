@@ -1,0 +1,60 @@
+{
+  "model": "billetes_yolov8n_head_fp32_384.onnx",
+  "model_path": "billetes_yolov8n_head_fp32_384.onnx",
+  "size_mb": 6.06,
+  "input_shape": [
+    1,
+    3,
+    384,
+    384
+  ],
+  "threads": 8,
+  "warmup": 20,
+  "runs": 100,
+  "load_ms": 351.9,
+  "median_ms": 127.62,
+  "p95_ms": 224.5,
+  "p99_ms": 244.47,
+  "min_ms": 126.55,
+  "max_ms": 254.59,
+  "fps_median": 7.84,
+  "rss_peak_mb": 96.9,
+  "before": {
+    "load": [
+      3.86865234375,
+      1.53271484375,
+      0.7021484375
+    ],
+    "temp": {
+      "cpul_thermal_zone": 59.1,
+      "cpub_thermal_zone": 58.6,
+      "gpu_thermal_zone": 57.2,
+      "npu_thermal_zone": 57.2,
+      "ddr_thermal_zone": 57.9,
+      "axp2202-usb": 41.6
+    },
+    "freq": {
+      "cpu0_mhz": 1416.0,
+      "cpu4_mhz": 1800.0
+    }
+  },
+  "after": {
+    "load": [
+      4.78466796875,
+      1.85009765625,
+      0.81982421875
+    ],
+    "temp": {
+      "cpul_thermal_zone": 74.5,
+      "cpub_thermal_zone": 74.5,
+      "gpu_thermal_zone": 67.6,
+      "npu_thermal_zone": 67.6,
+      "ddr_thermal_zone": 72.5,
+      "axp2202-usb": 43.9
+    },
+    "freq": {
+      "cpu0_mhz": 1416.0,
+      "cpu4_mhz": 1800.0
+    }
+  }
+}

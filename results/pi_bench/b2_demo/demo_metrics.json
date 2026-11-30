@@ -1,0 +1,16 @@
+{
+  "model": "billetes_yolov8n_int8_384.onnx",
+  "source": "demo_input.mp4",
+  "imgsz": 384,
+  "conf": 0.5,
+  "frames": 120,
+  "wall_s": 20.24,
+  "end_to_end_fps": 5.93,
+  "preprocess_median_ms": 21.84,
+  "inference_median_ms": 103.66,
+  "postprocess_median_ms": 1.61,
+  "end_to_end_median_ms": 127.05,
+  "detections_total": 106,
+  "rss_peak_mb": 150.9,
+  "video": "demo_output.mp4"
+}

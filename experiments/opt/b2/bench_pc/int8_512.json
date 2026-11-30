@@ -1,0 +1,19 @@
+{
+  "model": "experiments/opt/b2/res512/billetes_yolov8n_int8_512.onnx",
+  "size_mb": 3.53,
+  "input_shape": [
+    1,
+    3,
+    512,
+    512
+  ],
+  "threads": 8,
+  "warmup": 20,
+  "runs": 100,
+  "load_ms": 59.0,
+  "median_ms": 39.81,
+  "p95_ms": 50.58,
+  "min_ms": 36.8,
+  "max_ms": 63.39,
+  "rss_peak_mb": 114.8
+}

@@ -1,0 +1,36 @@
+{
+  "dataset": "dataset/billetes_det_v1",
+  "counts": {
+    "train": {
+      "images": 9832,
+      "labels": 9832,
+      "instances": 10048,
+      "empty_labels": 0
+    },
+    "val": {
+      "images": 2198,
+      "labels": 2198,
+      "instances": 2208,
+      "empty_labels": 0
+    },
+    "test": {
+      "images": 2231,
+      "labels": 2231,
+      "instances": 2243,
+      "empty_labels": 0
+    }
+  },
+  "classes": {
+    "0": 2390,
+    "1": 2358,
+    "2": 2914,
+    "3": 2676,
+    "4": 2093,
+    "5": 2068
+  },
+  "exact_duplicate_groups": 28,
+  "cross_split_duplicates": {},
+  "errors": [],
+  "n_errors": 0,
+  "ok": true
+}

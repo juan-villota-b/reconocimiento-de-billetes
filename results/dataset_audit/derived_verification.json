@@ -1,0 +1,68 @@
+{
+  "dataset": "dataset/billetes_det_v1",
+  "n_manifest": 14261,
+  "splits": {
+    "train": {
+      "images": 9832,
+      "labels": 9832,
+      "images_without_label": 0,
+      "labels_without_image": 0,
+      "instances": 10048,
+      "per_class": {
+        "0": 1635,
+        "1": 1659,
+        "2": 1978,
+        "3": 1886,
+        "4": 1441,
+        "5": 1449
+      },
+      "sizes": {
+        "640x640": 9832
+      },
+      "groups": 1241
+    },
+    "val": {
+      "images": 2198,
+      "labels": 2198,
+      "images_without_label": 0,
+      "labels_without_image": 0,
+      "instances": 2208,
+      "per_class": {
+        "0": 347,
+        "1": 350,
+        "2": 423,
+        "3": 395,
+        "4": 383,
+        "5": 310
+      },
+      "sizes": {
+        "640x640": 2198
+      },
+      "groups": 261
+    },
+    "test": {
+      "images": 2231,
+      "labels": 2231,
+      "images_without_label": 0,
+      "labels_without_image": 0,
+      "instances": 2243,
+      "per_class": {
+        "0": 408,
+        "1": 349,
+        "2": 513,
+        "3": 395,
+        "4": 269,
+        "5": 309
+      },
+      "sizes": {
+        "640x640": 2231
+      },
+      "groups": 234
+    }
+  },
+  "cross_split_md5": 0,
+  "cross_split_groups": 0,
+  "errors": [],
+  "n_errors": 0,
+  "ok": true
+}

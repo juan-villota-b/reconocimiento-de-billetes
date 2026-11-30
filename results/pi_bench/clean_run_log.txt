@@ -1,0 +1,84 @@
+===== ESTADO PREVIO =====
+2026-11-28T02:32:39-05:00
+ 02:32:39 up 2 days,  7:08,  0 user,  load average: 3.02, 2.67, 1.26
+               total        used        free      shared  buff/cache   available
+Mem:            3848        1632         117         207        2348        2215
+NAMES      STATUS                  IMAGE
+tam-rag    Up 31 hours (healthy)   tam-rag:1.5.0
+tam-labs   Up 32 hours (healthy)   tam-labs:1.4.5
+tam-db     Up 33 hours (healthy)   pgvector/pgvector:pg17
+NAME       CPU %     MEM USAGE / LIMIT
+tam-rag    0.08%     506.5MiB / 768MiB
+tam-labs   0.00%     9.891MiB / 256MiB
+tam-db     0.00%     183.3MiB / 512MiB
+===== TEMPERATURA PREVIA =====
+cpul_thermal_zone 56875
+cpub_thermal_zone 56485
+gpu_thermal_zone 56355
+npu_thermal_zone 56355
+ddr_thermal_zone 56290
+axp2202-usb 45000
+===== DETENIENDO CONTENEDORES (temporal) =====
+tam-labs
+tam-rag
+tam-db
+exit_stop=0
+NAMES      STATUS
+tam-rag    Exited (0) 5 seconds ago
+tam-labs   Exited (0) 6 seconds ago
+tam-db     Exited (0) 6 seconds ago
+               total        used        free      shared  buff/cache   available
+Mem:            3848         953         793          69        2213        2894
+===== ENFRIAMIENTO (120 s) =====
+t=15s cpul_thermal_zone=55056 cpub_thermal_zone=55056 
+t=30s cpul_thermal_zone=53946 cpub_thermal_zone=53798 
+t=45s cpul_thermal_zone=53576 cpub_thermal_zone=52910 
+t=60s cpul_thermal_zone=52318 cpub_thermal_zone=52096 
+t=75s cpul_thermal_zone=52170 cpub_thermal_zone=51726 
+t=90s cpul_thermal_zone=51208 cpub_thermal_zone=51282 
+t=105s cpul_thermal_zone=51430 cpub_thermal_zone=51060 
+t=120s cpul_thermal_zone=50098 cpub_thermal_zone=50098 
+===== BENCH LIMPIO 100 RUNS =====
+--- yolov8n.onnx threads=8 cpus=0-7 ---
+{'model': 'yolov8n.onnx', 'threads': 8, 'cpus_requested': '0-7', 'median_ms': 396.45, 'mean_ms': 410.59, 'p95_ms': 464.09, 'p99_ms': 807.58, 'min_ms': 394.2, 'max_ms': 807.58, 'stdev_ms': 59.76, 'fps_median': 2.52, 'rss_peak_mb': 128.4, 'load_before': [0.34, 1.72, 1.09], 'load_after': [4.68, 2.69, 1.45], 'temp_before': {'cpul_thermal_zone': 52.39, 'cpub_thermal_zone': 52.24, 'gpu_thermal_zone': 50.62, 'npu_thermal_zone': 50.62, 'ddr_thermal_zone': 51.06, 'axp2202-usb': 39.3}, 'temp_after': {'cpul_thermal_zone': 80.02, 'cpub_thermal_zone': 78.72, 'gpu_thermal_zone': 73.0, 'npu_thermal_zone': 73.0, 'ddr_thermal_zone': 79.43, 'axp2202-usb': 47.3}, 'freq_after': {'policy0': {'cur_khz': 1416000, 'max_khz': 1416000, 'governor': 'ondemand'}, 'policy4': {'cur_khz': 1800000, 'max_khz': 1800000, 'governor': 'ondemand'}}}
+--- yolov8n.onnx threads=4 cpus=4-7 ---
+{'model': 'yolov8n.onnx', 'threads': 4, 'cpus_requested': '4-7', 'median_ms': 521.92, 'mean_ms': 520.87, 'p95_ms': 523.93, 'p99_ms': 536.73, 'min_ms': 509.47, 'max_ms': 536.73, 'stdev_ms': 4.42, 'fps_median': 1.92, 'rss_peak_mb': 128.0, 'load_before': [4.68, 2.69, 1.45], 'load_after': [4.23, 2.95, 1.63], 'temp_before': {'cpul_thermal_zone': 72.73, 'cpub_thermal_zone': 71.83, 'gpu_thermal_zone': 70.53, 'npu_thermal_zone': 70.53, 'ddr_thermal_zone': 71.24, 'axp2202-usb': 47.9}, 'temp_after': {'cpul_thermal_zone': 73.32, 'cpub_thermal_zone': 75.53, 'gpu_thermal_zone': 68.77, 'npu_thermal_zone': 68.77, 'ddr_thermal_zone': 72.08, 'axp2202-usb': 47.3}, 'freq_after': {'policy0': {'cur_khz': 1416000, 'max_khz': 1416000, 'governor': 'ondemand'}, 'policy4': {'cur_khz': 1800000, 'max_khz': 1800000, 'governor': 'ondemand'}}}
+--- yolov8n_pruned10.onnx threads=8 cpus=0-7 ---
+{'model': 'yolov8n_pruned10.onnx', 'threads': 8, 'cpus_requested': '0-7', 'median_ms': 330.16, 'mean_ms': 334.33, 'p95_ms': 342.37, 'p99_ms': 540.22, 'min_ms': 324.87, 'max_ms': 540.22, 'stdev_ms': 24.8, 'fps_median': 3.03, 'rss_peak_mb': 121.3, 'load_before': [4.23, 2.95, 1.63], 'load_after': [6.3, 3.68, 1.94], 'temp_before': {'cpul_thermal_zone': 69.68, 'cpub_thermal_zone': 69.22, 'gpu_thermal_zone': 67.92, 'npu_thermal_zone': 67.92, 'ddr_thermal_zone': 68.7, 'axp2202-usb': 47.3}, 'temp_after': {'cpul_thermal_zone': 82.68, 'cpub_thermal_zone': 80.8, 'gpu_thermal_zone': 76.31, 'npu_thermal_zone': 76.31, 'ddr_thermal_zone': 82.55, 'axp2202-usb': 52.0}, 'freq_after': {'policy0': {'cur_khz': 1416000, 'max_khz': 1416000, 'governor': 'ondemand'}, 'policy4': {'cur_khz': 1680000, 'max_khz': 1800000, 'governor': 'ondemand'}}}
+--- yolov8n_pruned10.onnx threads=4 cpus=4-7 ---
+{'model': 'yolov8n_pruned10.onnx', 'threads': 4, 'cpus_requested': '4-7', 'median_ms': 440.61, 'mean_ms': 440.97, 'p95_ms': 449.1, 'p99_ms': 466.73, 'min_ms': 429.54, 'max_ms': 466.73, 'stdev_ms': 4.75, 'fps_median': 2.27, 'rss_peak_mb': 121.1, 'load_before': [6.3, 3.68, 1.94], 'load_after': [4.92, 3.73, 2.06], 'temp_before': {'cpul_thermal_zone': 76.05, 'cpub_thermal_zone': 75.2, 'gpu_thermal_zone': 74.1, 'npu_thermal_zone': 74.1, 'ddr_thermal_zone': 74.69, 'axp2202-usb': 52.6}, 'temp_after': {'cpul_thermal_zone': 76.38, 'cpub_thermal_zone': 77.87, 'gpu_thermal_zone': 72.15, 'npu_thermal_zone': 72.15, 'ddr_thermal_zone': 74.69, 'axp2202-usb': 50.2}, 'freq_after': {'policy0': {'cur_khz': 408000, 'max_khz': 1416000, 'governor': 'ondemand'}, 'policy4': {'cur_khz': 1800000, 'max_khz': 1800000, 'governor': 'ondemand'}}}
+===== RESTAURANDO CONTENEDORES =====
+open /srv/apps/tam-labs/db.env: permission denied
+exit_compose=1
+NAMES     STATUS    IMAGE
+tam-db health=unhealthy
+tam-rag health=unhealthy
+tam-labs health=unhealthy
+tam-labs HTTP 000
+tam-rag HTTP 000
+2026-11-28T02:38:48-05:00
+===== RESTAURANDO CON SUDO =====
+ Container tam-db Starting 
+ Container tam-db Started 
+ Container tam-db Waiting 
+ Container tam-db Healthy 
+ Container tam-rag Starting 
+ Container tam-rag Started 
+ Container tam-rag Waiting 
+ Container tam-rag Healthy 
+ Container tam-labs Starting 
+ Container tam-labs Started 
+exit=0
+NAMES      STATUS                    IMAGE
+tam-rag    Up 37 seconds (healthy)   tam-rag:1.5.0
+tam-labs   Up 30 seconds (healthy)   tam-labs:1.4.5
+tam-db     Up 43 seconds (healthy)   pgvector/pgvector:pg17
+tam-db health=healthy
+tam-rag health=healthy
+tam-labs health=healthy
+tam-labs HTTP 200
+tam-rag HTTP 000
+caddy HTTP 200
+               total        used        free      shared  buff/cache   available
+Mem:            3848        1327         388         151        2326        2521
+ 02:39:41 up 2 days,  7:15,  0 user,  load average: 1.94, 3.02, 1.94

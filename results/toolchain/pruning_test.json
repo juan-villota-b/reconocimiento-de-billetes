@@ -1,0 +1,29 @@
+{
+  "before": {
+    "macs": 4402208000,
+    "params": 3157200
+  },
+  "c2f_v2_ok": true,
+  "c2f_v2_max_abs_diff": 0.00030517578125,
+  "after_c2f_v2": {
+    "macs": 4402208000,
+    "params": 3157200
+  },
+  "num_groups": 45,
+  "forward_ok": true,
+  "after_prune": {
+    "macs": 3530118400,
+    "params": 2537216,
+    "param_ratio": 0.8036,
+    "mac_ratio": 0.8019
+  },
+  "pruned_pt_mb": 10.47,
+  "onnx_ok": true,
+  "onnx_mb": 10.35,
+  "ort_pc": {
+    "median_ms": 26.14,
+    "p95_ms": 28.63,
+    "min_ms": 23.24,
+    "max_ms": 28.94
+  }
+}

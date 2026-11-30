@@ -1,0 +1,276 @@
+=== yolov8n.onnx threads=8 cpus=0-7 ===
+    "axp2202-usb": 35.8
+  },
+  "temp_after": {
+    "cpul_thermal_zone": 71.69,
+    "cpub_thermal_zone": 72.15,
+    "gpu_thermal_zone": 65.0,
+    "npu_thermal_zone": 65.0,
+    "ddr_thermal_zone": 70.98,
+    "axp2202-usb": 41.0
+  },
+  "freq_before": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "freq_after": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "load_before": [
+    1.14,
+    0.48,
+    0.24
+  ],
+  "load_after": [
+    3.92,
+    1.21,
+    0.49
+  ]
+}
+=== yolov8n.onnx threads=4 cpus=4-7 ===
+    "axp2202-usb": 41.0
+  },
+  "temp_after": {
+    "cpul_thermal_zone": 67.53,
+    "cpub_thermal_zone": 68.51,
+    "gpu_thermal_zone": 63.31,
+    "npu_thermal_zone": 63.31,
+    "ddr_thermal_zone": 65.26,
+    "axp2202-usb": 41.0
+  },
+  "freq_before": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "freq_after": {
+    "policy0": {
+      "cur_khz": 408000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "load_before": [
+    3.92,
+    1.21,
+    0.49
+  ],
+  "load_after": [
+    4.03,
+    1.54,
+    0.63
+  ]
+}
+=== yolov8n.onnx threads=4 cpus=0-3 ===
+    "axp2202-usb": 41.0
+  },
+  "temp_after": {
+    "cpul_thermal_zone": 64.67,
+    "cpub_thermal_zone": 63.7,
+    "gpu_thermal_zone": 61.23,
+    "npu_thermal_zone": 61.23,
+    "ddr_thermal_zone": 65.33,
+    "axp2202-usb": 45.0
+  },
+  "freq_before": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "freq_after": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 672000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "load_before": [
+    3.79,
+    1.53,
+    0.63
+  ],
+  "load_after": [
+    4.08,
+    1.9,
+    0.8
+  ]
+}
+=== yolov8n_pruned10.onnx threads=8 cpus=0-7 ===
+    "axp2202-usb": 45.0
+  },
+  "temp_after": {
+    "cpul_thermal_zone": 78.84,
+    "cpub_thermal_zone": 79.11,
+    "gpu_thermal_zone": 71.95,
+    "npu_thermal_zone": 71.95,
+    "ddr_thermal_zone": 78.19,
+    "axp2202-usb": 47.3
+  },
+  "freq_before": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "freq_after": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1680000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "load_before": [
+    4.4,
+    2.0,
+    0.84
+  ],
+  "load_after": [
+    5.82,
+    2.58,
+    1.07
+  ]
+}
+=== yolov8n_pruned10.onnx threads=4 cpus=4-7 ===
+    "axp2202-usb": 46.8
+  },
+  "temp_after": {
+    "cpul_thermal_zone": 73.25,
+    "cpub_thermal_zone": 74.23,
+    "gpu_thermal_zone": 68.25,
+    "npu_thermal_zone": 68.25,
+    "ddr_thermal_zone": 70.53,
+    "axp2202-usb": 46.8
+  },
+  "freq_before": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "freq_after": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "load_before": [
+    5.82,
+    2.58,
+    1.07
+  ],
+  "load_after": [
+    5.1,
+    2.71,
+    1.16
+  ]
+}
+=== yolov8n_pruned10.onnx threads=4 cpus=0-3 ===
+    "axp2202-usb": 46.8
+  },
+  "temp_after": {
+    "cpul_thermal_zone": 69.61,
+    "cpub_thermal_zone": 67.14,
+    "gpu_thermal_zone": 65.19,
+    "npu_thermal_zone": 65.19,
+    "ddr_thermal_zone": 69.48,
+    "axp2202-usb": 48.5
+  },
+  "freq_before": {
+    "policy0": {
+      "cur_khz": 408000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "freq_after": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 408000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "load_before": [
+    5.1,
+    2.71,
+    1.16
+  ],
+  "load_after": [
+    4.81,
+    2.92,
+    1.29
+  ]
+}

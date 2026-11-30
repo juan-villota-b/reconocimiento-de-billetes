@@ -1,0 +1,1026 @@
+{
+  "points": [
+    {
+      "name": "int8_384",
+      "bits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "resolution": 384,
+      "map50_95": 0.927,
+      "map50": 0.987,
+      "per_class": {
+        "100000": {
+          "map50_95": 0.836,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "5000": {
+          "map50_95": 0.916,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "50000": {
+          "map50_95": 0.961,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "10000": {
+          "map50_95": 0.962,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "2000": {
+          "map50_95": 0.936,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "20000": {
+          "map50_95": 0.955,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "pc_median_ms": 30.14,
+      "pc_p95_ms": 34.19,
+      "rss_peak_mb": 96.3,
+      "size_mb": 3.48,
+      "model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/experiments/opt/b2/res384/billetes_yolov8n_int8_384.onnx"
+    },
+    {
+      "name": "fp32_384",
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "resolution": 384,
+      "map50_95": 0.9293869664734827,
+      "map50": 0.9880148228471102,
+      "per_class": {
+        "100000": {
+          "map50_95": 0.8375481754224806,
+          "ap50": 0.9729215362982134,
+          "precision": 0.9627069788068993,
+          "recall": 0.967122143661169
+        },
+        "5000": {
+          "map50_95": 0.9245124479185554,
+          "ap50": 0.9772477700027631,
+          "precision": 0.9581150552147856,
+          "recall": 0.980354881202796
+        },
+        "50000": {
+          "map50_95": 0.9547414926589857,
+          "ap50": 1.0,
+          "precision": 1.0,
+          "recall": 0.9985537242824108
+        },
+        "10000": {
+          "map50_95": 0.9646319960253171,
+          "ap50": 1.0,
+          "precision": 0.9995029200059987,
+          "recall": 1.0
+        },
+        "2000": {
+          "map50_95": 0.940343407291896,
+          "ap50": 0.9878527669524447,
+          "precision": 0.9892786484588882,
+          "recall": 0.963674946025997
+        },
+        "20000": {
+          "map50_95": 0.9545442795236616,
+          "ap50": 0.99006686382924,
+          "precision": 1.0,
+          "recall": 0.9858102496270863
+        }
+      },
+      "pc_median_ms": 13.65,
+      "pc_p95_ms": 14.15,
+      "rss_peak_mb": 104.8,
+      "size_mb": 12.67,
+      "model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/experiments/opt/b2/res384/billetes_yolov8n_best.onnx"
+    },
+    {
+      "name": "head_fp32",
+      "bits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "resolution": 384,
+      "map50_95": 0.9308926505490434,
+      "map50": 0.9870774017465046,
+      "per_class": {
+        "100000": {
+          "map50_95": 0.8399197688255379,
+          "ap50": 0.971950137141118,
+          "precision": 0.9545895458178141,
+          "recall": 0.9692864922799549
+        },
+        "5000": {
+          "map50_95": 0.9216619620585753,
+          "ap50": 0.9736854900377876,
+          "precision": 0.9528938766840155,
+          "recall": 0.9742857142857143
+        },
+        "50000": {
+          "map50_95": 0.960704366578925,
+          "ap50": 0.9999766486082571,
+          "precision": 0.9968774018055943,
+          "recall": 1.0
+        },
+        "10000": {
+          "map50_95": 0.9668096646195365,
+          "ap50": 1.0,
+          "precision": 0.9991230590589528,
+          "recall": 1.0
+        },
+        "2000": {
+          "map50_95": 0.9407025576611605,
+          "ap50": 0.986753124790875,
+          "precision": 0.991846175265972,
+          "recall": 0.9528085698181941
+        },
+        "20000": {
+          "map50_95": 0.9555575835505252,
+          "ap50": 0.9900990099009901,
+          "precision": 1.0,
+          "recall": 0.985366006177551
+        }
+      },
+      "pc_median_ms": 20.31,
+      "pc_p95_ms": 25.84,
+      "rss_peak_mb": 99.5,
+      "size_mb": 6.06,
+      "model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/experiments/opt/b2/res384/mixed/head_fp32.onnx"
+    },
+    {
+      "name": "cls_fp32",
+      "bits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "resolution": 384,
+      "map50_95": 0.9283235369693073,
+      "map50": 0.9871210301604875,
+      "per_class": {
+        "100000": {
+          "map50_95": 0.8355612904997226,
+          "ap50": 0.97188259821596,
+          "precision": 0.9517505089316932,
+          "recall": 0.9663860379414274
+        },
+        "5000": {
+          "map50_95": 0.9185414641830087,
+          "ap50": 0.9738701835857722,
+          "precision": 0.9530547639661123,
+          "recall": 0.9742857142857143
+        },
+        "50000": {
+          "map50_95": 0.9606662188830448,
+          "ap50": 0.9999766486082571,
+          "precision": 0.9969680071707202,
+          "recall": 1.0
+        },
+        "10000": {
+          "map50_95": 0.9635326183273616,
+          "ap50": 1.0,
+          "precision": 0.9991659788915895,
+          "recall": 1.0
+        },
+        "2000": {
+          "map50_95": 0.9394309381782566,
+          "ap50": 0.9868977406519455,
+          "precision": 0.9918409064426876,
+          "recall": 0.9521892606819953
+        },
+        "20000": {
+          "map50_95": 0.9522086917444492,
+          "ap50": 0.9900990099009901,
+          "precision": 1.0,
+          "recall": 0.9853701350626336
+        }
+      },
+      "pc_median_ms": 22.66,
+      "pc_p95_ms": 27.03,
+      "rss_peak_mb": 99.4,
+      "size_mb": 4.95,
+      "model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/experiments/opt/b2/res384/mixed/cls_fp32.onnx"
+    },
+    {
+      "name": "box_fp32",
+      "bits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "resolution": 384,
+      "map50_95": 0.9282017698464903,
+      "map50": 0.986996960388726,
+      "per_class": {
+        "100000": {
+          "map50_95": 0.8367273282812278,
+          "ap50": 0.9722096896699308,
+          "precision": 0.9535531261017759,
+          "recall": 0.968299711815562
+        },
+        "5000": {
+          "map50_95": 0.9178849858433905,
+          "ap50": 0.9730011476908084,
+          "precision": 0.9516362947512942,
+          "recall": 0.9742857142857143
+        },
+        "50000": {
+          "map50_95": 0.9597235464026506,
+          "ap50": 1.0,
+          "precision": 0.9992198298153725,
+          "recall": 1.0
+        },
+        "10000": {
+          "map50_95": 0.9635197377283335,
+          "ap50": 1.0,
+          "precision": 0.9997002953486162,
+          "recall": 1.0
+        },
+        "2000": {
+          "map50_95": 0.93682263704441,
+          "ap50": 0.9867040611423771,
+          "precision": 0.9945255002943078,
+          "recall": 0.9486443659485171
+        },
+        "20000": {
+          "map50_95": 0.9545323837789287,
+          "ap50": 0.99006686382924,
+          "precision": 1.0,
+          "recall": 0.9853883481343635
+        }
+      },
+      "pc_median_ms": 22.99,
+      "pc_p95_ms": 28.77,
+      "rss_peak_mb": 98.5,
+      "size_mb": 4.6,
+      "model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/experiments/opt/b2/res384/mixed/box_fp32.onnx"
+    },
+    {
+      "name": "b3_fp32",
+      "bits": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "resolution": 384,
+      "map50_95": 0.9273191187845569,
+      "map50": 0.986830971787792,
+      "per_class": {
+        "100000": {
+          "map50_95": 0.8343625739801285,
+          "ap50": 0.9712088825349953,
+          "precision": 0.9598326588323604,
+          "recall": 0.9640996460493697
+        },
+        "5000": {
+          "map50_95": 0.9155058931899367,
+          "ap50": 0.9727290074853194,
+          "precision": 0.9509375440831835,
+          "recall": 0.9714285714285714
+        },
+        "50000": {
+          "map50_95": 0.9592496788318596,
+          "ap50": 1.0,
+          "precision": 0.9992198298153725,
+          "recall": 1.0
+        },
+        "10000": {
+          "map50_95": 0.9631238487959125,
+          "ap50": 1.0,
+          "precision": 0.9990163037458012,
+          "recall": 1.0
+        },
+        "2000": {
+          "map50_95": 0.9397159057003229,
+          "ap50": 0.986980972844603,
+          "precision": 0.9945404444865068,
+          "recall": 0.9512553320059584
+        },
+        "20000": {
+          "map50_95": 0.9519568122091814,
+          "ap50": 0.9900669678618347,
+          "precision": 1.0,
+          "recall": 0.985512150855764
+        }
+      },
+      "pc_median_ms": 21.8,
+      "pc_p95_ms": 22.87,
+      "rss_peak_mb": 100.1,
+      "size_mb": 6.51,
+      "model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/experiments/opt/b2/res384/mixed/b3_fp32.onnx"
+    },
+    {
+      "name": "b7_fp32",
+      "bits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "resolution": 384,
+      "map50_95": 0.9267967133207419,
+      "map50": 0.9856043590545412,
+      "per_class": {
+        "100000": {
+          "map50_95": 0.834197015508279,
+          "ap50": 0.9723397963559305,
+          "precision": 0.9535531261017759,
+          "recall": 0.968299711815562
+        },
+        "5000": {
+          "map50_95": 0.916515322520729,
+          "ap50": 0.9723120829143647,
+          "precision": 0.9488455724792962,
+          "recall": 0.9714285714285714
+        },
+        "50000": {
+          "map50_95": 0.9587362838918922,
+          "ap50": 1.0,
+          "precision": 0.9992198298153725,
+          "recall": 1.0
+        },
+        "10000": {
+          "map50_95": 0.9629358893502538,
+          "ap50": 1.0,
+          "precision": 0.9997002953486162,
+          "recall": 1.0
+        },
+        "2000": {
+          "map50_95": 0.935702116090597,
+          "ap50": 0.9788752651559628,
+          "precision": 0.9918106667297601,
+          "recall": 0.9486443659485171
+        },
+        "20000": {
+          "map50_95": 0.9526936525627004,
+          "ap50": 0.9900990099009901,
+          "precision": 1.0,
+          "recall": 0.985512150855764
+        }
+      },
+      "pc_median_ms": 23.04,
+      "pc_p95_ms": 24.27,
+      "rss_peak_mb": 100.7,
+      "size_mb": 5.38,
+      "model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/experiments/opt/b2/res384/mixed/b7_fp32.onnx"
+    },
+    {
+      "name": "int8_320",
+      "bits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "resolution": 320,
+      "map50_95": 0.915,
+      "map50": 0.982,
+      "per_class": {
+        "100000": {
+          "map50_95": 0.816,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "5000": {
+          "map50_95": 0.894,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "50000": {
+          "map50_95": 0.952,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "10000": {
+          "map50_95": 0.959,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "2000": {
+          "map50_95": 0.916,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "20000": {
+          "map50_95": 0.951,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "pc_median_ms": 24.76,
+      "pc_p95_ms": 25.51,
+      "rss_peak_mb": 88.3,
+      "size_mb": 3.46,
+      "model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/experiments/opt/b2/res320/billetes_yolov8n_int8_320.onnx"
+    },
+    {
+      "name": "int8_416",
+      "bits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "resolution": 416,
+      "map50_95": 0.929,
+      "map50": 0.988,
+      "per_class": {
+        "100000": {
+          "map50_95": 0.829,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "5000": {
+          "map50_95": 0.917,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "50000": {
+          "map50_95": 0.962,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "10000": {
+          "map50_95": 0.967,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "2000": {
+          "map50_95": 0.944,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "20000": {
+          "map50_95": 0.959,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "pc_median_ms": 28.89,
+      "pc_p95_ms": 40.6,
+      "rss_peak_mb": 100.5,
+      "size_mb": 3.49,
+      "model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/experiments/opt/b2/res416/billetes_yolov8n_int8_416.onnx"
+    },
+    {
+      "name": "int8_512",
+      "bits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "resolution": 512,
+      "map50_95": 0.929,
+      "map50": 0.989,
+      "per_class": {
+        "100000": {
+          "map50_95": 0.821,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "5000": {
+          "map50_95": 0.917,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "50000": {
+          "map50_95": 0.959,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "10000": {
+          "map50_95": 0.963,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "2000": {
+          "map50_95": 0.962,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "20000": {
+          "map50_95": 0.953,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "pc_median_ms": 39.81,
+      "pc_p95_ms": 50.58,
+      "rss_peak_mb": 114.8,
+      "size_mb": 3.53,
+      "model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/experiments/opt/b2/res512/billetes_yolov8n_int8_512.onnx"
+    }
+  ],
+  "pareto_3d": [
+    {
+      "name": "int8_384",
+      "bits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "resolution": 384,
+      "map50_95": 0.927,
+      "map50": 0.987,
+      "per_class": {
+        "100000": {
+          "map50_95": 0.836,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "5000": {
+          "map50_95": 0.916,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "50000": {
+          "map50_95": 0.961,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "10000": {
+          "map50_95": 0.962,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "2000": {
+          "map50_95": 0.936,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "20000": {
+          "map50_95": 0.955,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "pc_median_ms": 30.14,
+      "pc_p95_ms": 34.19,
+      "rss_peak_mb": 96.3,
+      "size_mb": 3.48,
+      "model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/experiments/opt/b2/res384/billetes_yolov8n_int8_384.onnx"
+    },
+    {
+      "name": "fp32_384",
+      "bits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "resolution": 384,
+      "map50_95": 0.9293869664734827,
+      "map50": 0.9880148228471102,
+      "per_class": {
+        "100000": {
+          "map50_95": 0.8375481754224806,
+          "ap50": 0.9729215362982134,
+          "precision": 0.9627069788068993,
+          "recall": 0.967122143661169
+        },
+        "5000": {
+          "map50_95": 0.9245124479185554,
+          "ap50": 0.9772477700027631,
+          "precision": 0.9581150552147856,
+          "recall": 0.980354881202796
+        },
+        "50000": {
+          "map50_95": 0.9547414926589857,
+          "ap50": 1.0,
+          "precision": 1.0,
+          "recall": 0.9985537242824108
+        },
+        "10000": {
+          "map50_95": 0.9646319960253171,
+          "ap50": 1.0,
+          "precision": 0.9995029200059987,
+          "recall": 1.0
+        },
+        "2000": {
+          "map50_95": 0.940343407291896,
+          "ap50": 0.9878527669524447,
+          "precision": 0.9892786484588882,
+          "recall": 0.963674946025997
+        },
+        "20000": {
+          "map50_95": 0.9545442795236616,
+          "ap50": 0.99006686382924,
+          "precision": 1.0,
+          "recall": 0.9858102496270863
+        }
+      },
+      "pc_median_ms": 13.65,
+      "pc_p95_ms": 14.15,
+      "rss_peak_mb": 104.8,
+      "size_mb": 12.67,
+      "model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/experiments/opt/b2/res384/billetes_yolov8n_best.onnx"
+    },
+    {
+      "name": "head_fp32",
+      "bits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "resolution": 384,
+      "map50_95": 0.9308926505490434,
+      "map50": 0.9870774017465046,
+      "per_class": {
+        "100000": {
+          "map50_95": 0.8399197688255379,
+          "ap50": 0.971950137141118,
+          "precision": 0.9545895458178141,
+          "recall": 0.9692864922799549
+        },
+        "5000": {
+          "map50_95": 0.9216619620585753,
+          "ap50": 0.9736854900377876,
+          "precision": 0.9528938766840155,
+          "recall": 0.9742857142857143
+        },
+        "50000": {
+          "map50_95": 0.960704366578925,
+          "ap50": 0.9999766486082571,
+          "precision": 0.9968774018055943,
+          "recall": 1.0
+        },
+        "10000": {
+          "map50_95": 0.9668096646195365,
+          "ap50": 1.0,
+          "precision": 0.9991230590589528,
+          "recall": 1.0
+        },
+        "2000": {
+          "map50_95": 0.9407025576611605,
+          "ap50": 0.986753124790875,
+          "precision": 0.991846175265972,
+          "recall": 0.9528085698181941
+        },
+        "20000": {
+          "map50_95": 0.9555575835505252,
+          "ap50": 0.9900990099009901,
+          "precision": 1.0,
+          "recall": 0.985366006177551
+        }
+      },
+      "pc_median_ms": 20.31,
+      "pc_p95_ms": 25.84,
+      "rss_peak_mb": 99.5,
+      "size_mb": 6.06,
+      "model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/experiments/opt/b2/res384/mixed/head_fp32.onnx"
+    },
+    {
+      "name": "cls_fp32",
+      "bits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "resolution": 384,
+      "map50_95": 0.9283235369693073,
+      "map50": 0.9871210301604875,
+      "per_class": {
+        "100000": {
+          "map50_95": 0.8355612904997226,
+          "ap50": 0.97188259821596,
+          "precision": 0.9517505089316932,
+          "recall": 0.9663860379414274
+        },
+        "5000": {
+          "map50_95": 0.9185414641830087,
+          "ap50": 0.9738701835857722,
+          "precision": 0.9530547639661123,
+          "recall": 0.9742857142857143
+        },
+        "50000": {
+          "map50_95": 0.9606662188830448,
+          "ap50": 0.9999766486082571,
+          "precision": 0.9969680071707202,
+          "recall": 1.0
+        },
+        "10000": {
+          "map50_95": 0.9635326183273616,
+          "ap50": 1.0,
+          "precision": 0.9991659788915895,
+          "recall": 1.0
+        },
+        "2000": {
+          "map50_95": 0.9394309381782566,
+          "ap50": 0.9868977406519455,
+          "precision": 0.9918409064426876,
+          "recall": 0.9521892606819953
+        },
+        "20000": {
+          "map50_95": 0.9522086917444492,
+          "ap50": 0.9900990099009901,
+          "precision": 1.0,
+          "recall": 0.9853701350626336
+        }
+      },
+      "pc_median_ms": 22.66,
+      "pc_p95_ms": 27.03,
+      "rss_peak_mb": 99.4,
+      "size_mb": 4.95,
+      "model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/experiments/opt/b2/res384/mixed/cls_fp32.onnx"
+    },
+    {
+      "name": "box_fp32",
+      "bits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "resolution": 384,
+      "map50_95": 0.9282017698464903,
+      "map50": 0.986996960388726,
+      "per_class": {
+        "100000": {
+          "map50_95": 0.8367273282812278,
+          "ap50": 0.9722096896699308,
+          "precision": 0.9535531261017759,
+          "recall": 0.968299711815562
+        },
+        "5000": {
+          "map50_95": 0.9178849858433905,
+          "ap50": 0.9730011476908084,
+          "precision": 0.9516362947512942,
+          "recall": 0.9742857142857143
+        },
+        "50000": {
+          "map50_95": 0.9597235464026506,
+          "ap50": 1.0,
+          "precision": 0.9992198298153725,
+          "recall": 1.0
+        },
+        "10000": {
+          "map50_95": 0.9635197377283335,
+          "ap50": 1.0,
+          "precision": 0.9997002953486162,
+          "recall": 1.0
+        },
+        "2000": {
+          "map50_95": 0.93682263704441,
+          "ap50": 0.9867040611423771,
+          "precision": 0.9945255002943078,
+          "recall": 0.9486443659485171
+        },
+        "20000": {
+          "map50_95": 0.9545323837789287,
+          "ap50": 0.99006686382924,
+          "precision": 1.0,
+          "recall": 0.9853883481343635
+        }
+      },
+      "pc_median_ms": 22.99,
+      "pc_p95_ms": 28.77,
+      "rss_peak_mb": 98.5,
+      "size_mb": 4.6,
+      "model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/experiments/opt/b2/res384/mixed/box_fp32.onnx"
+    },
+    {
+      "name": "int8_320",
+      "bits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "resolution": 320,
+      "map50_95": 0.915,
+      "map50": 0.982,
+      "per_class": {
+        "100000": {
+          "map50_95": 0.816,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "5000": {
+          "map50_95": 0.894,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "50000": {
+          "map50_95": 0.952,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "10000": {
+          "map50_95": 0.959,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "2000": {
+          "map50_95": 0.916,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "20000": {
+          "map50_95": 0.951,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "pc_median_ms": 24.76,
+      "pc_p95_ms": 25.51,
+      "rss_peak_mb": 88.3,
+      "size_mb": 3.46,
+      "model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/experiments/opt/b2/res320/billetes_yolov8n_int8_320.onnx"
+    },
+    {
+      "name": "int8_416",
+      "bits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "resolution": 416,
+      "map50_95": 0.929,
+      "map50": 0.988,
+      "per_class": {
+        "100000": {
+          "map50_95": 0.829,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "5000": {
+          "map50_95": 0.917,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "50000": {
+          "map50_95": 0.962,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "10000": {
+          "map50_95": 0.967,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "2000": {
+          "map50_95": 0.944,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "20000": {
+          "map50_95": 0.959,
+          "ap50": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "pc_median_ms": 28.89,
+      "pc_p95_ms": 40.6,
+      "rss_peak_mb": 100.5,
+      "size_mb": 3.49,
+      "model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/experiments/opt/b2/res416/billetes_yolov8n_int8_416.onnx"
+    }
+  ]
+}

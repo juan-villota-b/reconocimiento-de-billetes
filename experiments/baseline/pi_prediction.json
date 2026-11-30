@@ -1,0 +1,47 @@
+{
+  "image": "test_billetes.jpg",
+  "model": "billetes_yolov8n.onnx",
+  "image_size": [
+    640,
+    640
+  ],
+  "conf_threshold": 0.25,
+  "iou_threshold": 0.45,
+  "detections": [
+    {
+      "class_id": 1,
+      "class_name": "5000",
+      "confidence": 0.9086,
+      "box_xyxy": [
+        467.8,
+        235.0,
+        561.0,
+        375.2
+      ]
+    },
+    {
+      "class_id": 0,
+      "class_name": "100000",
+      "confidence": 0.6695,
+      "box_xyxy": [
+        356.1,
+        232.7,
+        455.1,
+        419.6
+      ]
+    }
+  ],
+  "counts": {
+    "5000": 1,
+    "100000": 1
+  },
+  "total_value_cop": 105000,
+  "timings_ms": {
+    "preprocess": 59.15,
+    "cold_first_inference": 381.99,
+    "inference_median": 377.11,
+    "inference_min": 374.1,
+    "postprocess": 2.99,
+    "total_estimated": 439.25
+  }
+}

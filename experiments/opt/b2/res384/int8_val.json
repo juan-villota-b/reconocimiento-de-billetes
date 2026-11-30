@@ -1,0 +1,47 @@
+{
+  "model": "experiments/opt/b2/res384/billetes_yolov8n_int8_384.onnx",
+  "split": "val",
+  "imgsz": 384,
+  "map50_95": 0.927,
+  "map50": 0.987,
+  "precision": 0.983,
+  "recall": 0.979,
+  "per_class": {
+    "100000": {
+      "map50_95": 0.836,
+      "ap50": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "5000": {
+      "map50_95": 0.916,
+      "ap50": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "50000": {
+      "map50_95": 0.961,
+      "ap50": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "10000": {
+      "map50_95": 0.962,
+      "ap50": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "2000": {
+      "map50_95": 0.936,
+      "ap50": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "20000": {
+      "map50_95": 0.955,
+      "ap50": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  }
+}

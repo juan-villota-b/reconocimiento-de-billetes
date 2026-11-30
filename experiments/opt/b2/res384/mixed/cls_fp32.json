@@ -1,0 +1,22 @@
+{
+  "bits": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0
+  ],
+  "policy_int": 510,
+  "path": "experiments/opt/b2/res384/mixed/cls_fp32.onnx",
+  "size_mb": 4.95,
+  "nodes": 553,
+  "conv": 64,
+  "quantize_linear": 106,
+  "dequantize_linear": 214,
+  "qlinearconv": 0,
+  "excluded": 179
+}

@@ -1,0 +1,100 @@
+# ============================================================
+# Reconocimiento de billetes colombianos
+# Archivos que no deben subirse al repositorio
+# ============================================================
+
+# --- Entornos virtuales ---
+.venv/
+**/.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# --- Python ---
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.eggs/
+
+# --- Node / Slidev / web ---
+node_modules/
+**/node_modules/
+slides/*/dist/
+slides/*/node_modules/
+slides/*/.vite/
+slides/*/opencode.jsonc
+slides/*/AGENTS.md
+.vite/
+**/.vite/
+.pnpm-store/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# --- Datos crudos y derivados ---
+dataset/
+Deteccion de Billetes Colombianos.v3i.yolov8/
+kaggle/dataset-payload/
+kaggle/dataset/
+runs/
+repos/
+
+# --- Pesos y modelos intermedios ---
+experiments/**/*.pt
+experiments/**/*.pth
+experiments/**/*.onnx
+experiments/**/*.engine
+experiments/**/weights/
+models/pretrained/
+models/pruned/
+models/quantized/
+models/baseline/yolov8n.onnx
+
+# --- Resultados grandes que se regeneran ---
+results/toolchain/*.pt
+results/toolchain/*.onnx
+results/quant/*.onnx
+
+# --- Paquetes pesados (se regeneran) ---
+dist/*.zip
+dist/billetes_yolov8n_baseline/billetes_yolov8n.onnx
+dist/billetes_yolov8n_baseline/billetes_yolov8n_best.pt
+
+# --- Agentes / ODD / configuración local ---
+odd/
+.atl/
+AGENTS.md
+**/AGENTS.md
+opencode.json
+opencode.jsonc
+**/opencode.json
+**/opencode.jsonc
+.opencode/
+.claude/
+.cursor/
+.agents/
+skills/
+CLAUDE.md
+GEMINI.md
+
+# --- Basura de sistema / editores ---
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+*.swp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.ipynb_checkpoints/

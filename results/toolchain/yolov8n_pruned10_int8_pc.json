@@ -1,0 +1,263 @@
+{
+  "model": "yolov8n_pruned10_int8.onnx",
+  "model_bytes": 2974677,
+  "ort": "1.32.0",
+  "providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "threads": 8,
+  "cpus_requested": "0-7",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "input": {
+    "name": "images",
+    "shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "type": "tensor(float)"
+  },
+  "outputs": [
+    {
+      "name": "output0",
+      "shape": [
+        1,
+        84,
+        8400
+      ]
+    },
+    {
+      "name": "onnx::Reshape_705",
+      "shape": [
+        1,
+        64,
+        8400
+      ]
+    },
+    {
+      "name": "onnx::Sigmoid_758",
+      "shape": [
+        1,
+        80,
+        8400
+      ]
+    },
+    {
+      "name": "onnx::Conv_598",
+      "shape": [
+        1,
+        56,
+        80,
+        80
+      ]
+    },
+    {
+      "name": "onnx::Conv_624",
+      "shape": [
+        1,
+        112,
+        40,
+        40
+      ]
+    },
+    {
+      "name": "onnx::Conv_650",
+      "shape": [
+        1,
+        224,
+        20,
+        20
+      ]
+    }
+  ],
+  "load_ms": 59.7,
+  "warmup": 20,
+  "runs": 100,
+  "median_ms": 42.79,
+  "mean_ms": 42.78,
+  "p95_ms": 43.29,
+  "p99_ms": 43.55,
+  "min_ms": 42.23,
+  "max_ms": 43.55,
+  "stdev_ms": 0.29,
+  "fps_median": 23.37,
+  "rss_after_warmup_kb": 133788,
+  "rss_peak_kb": 133788,
+  "rss_peak_mb": 130.7,
+  "rss_current_mb": 131.5,
+  "temp_before": {
+    "acpitz": 80.0,
+    "INT3400 Thermal": 20.0,
+    "TCPU": 78.0,
+    "TCPU_PCI": 76.0,
+    "x86_pkg_temp": 76.0,
+    "SEN1": 62.05,
+    "SEN2": 60.05,
+    "SEN3": 0.05,
+    "SEN4": 0.05,
+    "SEN5": 0.05,
+    "SEN6": 54.05,
+    "SEN7": 40.05,
+    "SEN8": 35.05
+  },
+  "temp_after": {
+    "acpitz": 86.0,
+    "INT3400 Thermal": 20.0,
+    "TCPU": 85.0,
+    "TCPU_PCI": 85.0,
+    "x86_pkg_temp": 85.0,
+    "SEN1": 62.05,
+    "SEN2": 62.05,
+    "SEN3": 0.05,
+    "SEN4": 0.05,
+    "SEN5": 0.05,
+    "SEN6": 55.05,
+    "SEN7": 40.05,
+    "SEN8": 35.05
+  },
+  "freq_before": {
+    "policy0": {
+      "cur_khz": 1441686,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy1": {
+      "cur_khz": 3165078,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy10": {
+      "cur_khz": 2361037,
+      "max_khz": 3400000,
+      "governor": "powersave"
+    },
+    "policy11": {
+      "cur_khz": 2075785,
+      "max_khz": 3400000,
+      "governor": "powersave"
+    },
+    "policy2": {
+      "cur_khz": 3564058,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy3": {
+      "cur_khz": 400000,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy4": {
+      "cur_khz": 609300,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy5": {
+      "cur_khz": 400000,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy6": {
+      "cur_khz": 3800000,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy7": {
+      "cur_khz": 400000,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy8": {
+      "cur_khz": 1752785,
+      "max_khz": 3400000,
+      "governor": "powersave"
+    },
+    "policy9": {
+      "cur_khz": 2351621,
+      "max_khz": 3400000,
+      "governor": "powersave"
+    }
+  },
+  "freq_after": {
+    "policy0": {
+      "cur_khz": 2700027,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy1": {
+      "cur_khz": 2700000,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy10": {
+      "cur_khz": 1893329,
+      "max_khz": 3400000,
+      "governor": "powersave"
+    },
+    "policy11": {
+      "cur_khz": 1136306,
+      "max_khz": 3400000,
+      "governor": "powersave"
+    },
+    "policy2": {
+      "cur_khz": 2700000,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy3": {
+      "cur_khz": 2700000,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy4": {
+      "cur_khz": 2700000,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy5": {
+      "cur_khz": 2699972,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy6": {
+      "cur_khz": 2700000,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy7": {
+      "cur_khz": 2699972,
+      "max_khz": 4600000,
+      "governor": "powersave"
+    },
+    "policy8": {
+      "cur_khz": 1159644,
+      "max_khz": 3400000,
+      "governor": "powersave"
+    },
+    "policy9": {
+      "cur_khz": 2182058,
+      "max_khz": 3400000,
+      "governor": "powersave"
+    }
+  },
+  "load_before": [
+    5.36,
+    2.04,
+    1.48
+  ],
+  "load_after": [
+    5.57,
+    2.14,
+    1.52
+  ]
+}

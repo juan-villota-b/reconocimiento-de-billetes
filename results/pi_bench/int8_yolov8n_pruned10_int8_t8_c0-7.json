@@ -1,0 +1,149 @@
+{
+  "model": "yolov8n_pruned10_int8.onnx",
+  "model_bytes": 2974677,
+  "ort": "1.32.0",
+  "providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "threads": 8,
+  "cpus_requested": "0-7",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "input": {
+    "name": "images",
+    "shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "type": "tensor(float)"
+  },
+  "outputs": [
+    {
+      "name": "output0",
+      "shape": [
+        1,
+        84,
+        8400
+      ]
+    },
+    {
+      "name": "onnx::Reshape_705",
+      "shape": [
+        1,
+        64,
+        8400
+      ]
+    },
+    {
+      "name": "onnx::Sigmoid_758",
+      "shape": [
+        1,
+        80,
+        8400
+      ]
+    },
+    {
+      "name": "onnx::Conv_598",
+      "shape": [
+        1,
+        56,
+        80,
+        80
+      ]
+    },
+    {
+      "name": "onnx::Conv_624",
+      "shape": [
+        1,
+        112,
+        40,
+        40
+      ]
+    },
+    {
+      "name": "onnx::Conv_650",
+      "shape": [
+        1,
+        224,
+        20,
+        20
+      ]
+    }
+  ],
+  "load_ms": 474.1,
+  "warmup": 20,
+  "runs": 100,
+  "median_ms": 210.02,
+  "mean_ms": 227.88,
+  "p95_ms": 330.2,
+  "p99_ms": 530.68,
+  "min_ms": 205.52,
+  "max_ms": 530.68,
+  "stdev_ms": 52.67,
+  "fps_median": 4.76,
+  "rss_after_warmup_kb": 129756,
+  "rss_peak_kb": 131196,
+  "rss_peak_mb": 128.1,
+  "rss_current_mb": 128.1,
+  "temp_before": {
+    "cpul_thermal_zone": 69.61,
+    "cpub_thermal_zone": 70.66,
+    "gpu_thermal_zone": 67.86,
+    "npu_thermal_zone": 67.86,
+    "ddr_thermal_zone": 69.03,
+    "axp2202-usb": 47.3
+  },
+  "temp_after": {
+    "cpul_thermal_zone": 81.58,
+    "cpub_thermal_zone": 81.06,
+    "gpu_thermal_zone": 75.01,
+    "npu_thermal_zone": 75.01,
+    "ddr_thermal_zone": 81.25,
+    "axp2202-usb": 50.8
+  },
+  "freq_before": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "freq_after": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1680000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "load_before": [
+    4.01,
+    3.04,
+    2.08
+  ],
+  "load_after": [
+    5.58,
+    3.52,
+    2.27
+  ]
+}

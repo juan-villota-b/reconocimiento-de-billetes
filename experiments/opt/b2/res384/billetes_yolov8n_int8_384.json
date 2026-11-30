@@ -1,0 +1,22 @@
+{
+  "bits": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "policy_int": 511,
+  "path": "experiments/opt/b2/res384/billetes_yolov8n_int8_384.onnx",
+  "size_mb": 3.48,
+  "nodes": 601,
+  "conv": 64,
+  "quantize_linear": 121,
+  "dequantize_linear": 247,
+  "qlinearconv": 0,
+  "excluded": 170
+}

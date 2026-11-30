@@ -1,0 +1,688 @@
+===== ESTADO PREVIO =====
+2026-11-28T20:30:48-05:00
+tam-rag	Up 18 hours (healthy)
+tam-labs	Up 18 hours (healthy)
+tam-db	Up 18 hours (healthy)
+               total        used        free      shared  buff/cache   available
+Mem:            3848        1521         140         203        2444        2326
+Swap:           1924          77        1846
+cpul_thermal_zone=48988
+cpub_thermal_zone=48840
+gpu_thermal_zone=47582
+npu_thermal_zone=47582
+ddr_thermal_zone=49210
+axp2202-usb=35200
+===== DETENIENDO CONTENEDORES =====
+tam-labs
+tam-rag
+tam-db
+exit_stop=0
+tam-rag	Exited (0) Less than a second ago
+tam-labs	Exited (0) 1 second ago
+tam-db	Exited (0) 1 second ago
+               total        used        free      shared  buff/cache   available
+Mem:            3848        1089         572          68        2308        2759
+Swap:           1924          77        1846
+===== ENFRIAMIENTO 120 s =====
+t=15s cpul_thermal_zone=49062 cpub_thermal_zone=48914 gpu_thermal_zone=48100 npu_thermal_zone=48100 ddr_thermal_zone=48840 axp2202-usb=35200 
+t=30s cpul_thermal_zone=46842 cpub_thermal_zone=46842 gpu_thermal_zone=46398 npu_thermal_zone=46398 ddr_thermal_zone=46324 axp2202-usb=35200 
+t=45s cpul_thermal_zone=46694 cpub_thermal_zone=46694 gpu_thermal_zone=46398 npu_thermal_zone=46176 ddr_thermal_zone=46176 axp2202-usb=35200 
+t=60s cpul_thermal_zone=47434 cpub_thermal_zone=46546 gpu_thermal_zone=46028 npu_thermal_zone=46028 ddr_thermal_zone=46250 axp2202-usb=35200 
+t=75s cpul_thermal_zone=46250 cpub_thermal_zone=46176 gpu_thermal_zone=45880 npu_thermal_zone=45954 ddr_thermal_zone=45806 axp2202-usb=35200 
+t=90s cpul_thermal_zone=46546 cpub_thermal_zone=45880 gpu_thermal_zone=45436 npu_thermal_zone=45436 ddr_thermal_zone=46028 axp2202-usb=35200 
+t=105s cpul_thermal_zone=46028 cpub_thermal_zone=46324 gpu_thermal_zone=46324 npu_thermal_zone=46324 ddr_thermal_zone=45732 axp2202-usb=35200 
+t=120s cpul_thermal_zone=47582 cpub_thermal_zone=46768 gpu_thermal_zone=46546 npu_thermal_zone=46546 ddr_thermal_zone=46694 axp2202-usb=35200 
+===== BENCH billetes FP32, 8 hilos (0-7), 100 runs =====
+2026-11-28T20:33:00-05:00
+{
+  "model": "billetes_yolov8n.onnx",
+  "model_bytes": 12778085,
+  "ort": "1.32.0",
+  "providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "threads": 8,
+  "cpus_requested": "0-7",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "input": {
+    "name": "images",
+    "shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "type": "tensor(float)"
+  },
+  "outputs": [
+    {
+      "name": "output0",
+      "shape": [
+        1,
+        10,
+        8400
+      ]
+    }
+  ],
+  "load_ms": 119.8,
+  "warmup": 20,
+  "runs": 100,
+  "median_ms": 376.26,
+  "mean_ms": 380.07,
+  "p95_ms": 393.11,
+  "p99_ms": 498.03,
+  "min_ms": 375.01,
+  "max_ms": 498.03,
+  "stdev_ms": 16.11,
+  "fps_median": 2.66,
+  "rss_after_warmup_kb": 130544,
+  "rss_peak_kb": 130880,
+  "rss_peak_mb": 127.8,
+  "rss_current_mb": 127.8,
+  "temp_before": {
+    "cpul_thermal_zone": 47.73,
+    "cpub_thermal_zone": 48.17,
+    "gpu_thermal_zone": 46.62,
+    "npu_thermal_zone": 46.62,
+    "ddr_thermal_zone": 47.58,
+    "axp2202-usb": 35.2
+  },
+  "temp_after": {
+    "cpul_thermal_zone": 76.38,
+    "cpub_thermal_zone": 76.44,
+    "gpu_thermal_zone": 69.68,
+    "npu_thermal_zone": 69.68,
+    "ddr_thermal_zone": 75.08,
+    "axp2202-usb": 42.7
+  },
+  "freq_before": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "freq_after": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "load_before": [
+    0.24,
+    0.19,
+    0.13
+  ],
+  "load_after": [
+    4.34,
+    1.28,
+    0.5
+  ]
+}
+===== ENFRIAMIENTO 120 s =====
+2026-11-28T20:33:56-05:00
+t=15s cpul_thermal_zone=60450 cpub_thermal_zone=59930 gpu_thermal_zone=59085 npu_thermal_zone=59085 ddr_thermal_zone=60255 axp2202-usb=42100 
+t=30s cpul_thermal_zone=54405 cpub_thermal_zone=54600 gpu_thermal_zone=54908 npu_thermal_zone=54908 ddr_thermal_zone=54275 axp2202-usb=41000 
+t=45s cpul_thermal_zone=52910 cpub_thermal_zone=52540 gpu_thermal_zone=52836 npu_thermal_zone=52466 ddr_thermal_zone=52540 axp2202-usb=40400 
+t=60s cpul_thermal_zone=51874 cpub_thermal_zone=51800 gpu_thermal_zone=51208 npu_thermal_zone=51208 ddr_thermal_zone=51578 axp2202-usb=40400 
+t=75s cpul_thermal_zone=51430 cpub_thermal_zone=51134 gpu_thermal_zone=50394 npu_thermal_zone=50394 ddr_thermal_zone=51356 axp2202-usb=39300 
+t=90s cpul_thermal_zone=50468 cpub_thermal_zone=50320 gpu_thermal_zone=50246 npu_thermal_zone=50542 ddr_thermal_zone=50246 axp2202-usb=39800 
+t=105s cpul_thermal_zone=50172 cpub_thermal_zone=49950 gpu_thermal_zone=49506 npu_thermal_zone=49506 ddr_thermal_zone=49136 axp2202-usb=38700 
+t=120s cpul_thermal_zone=50098 cpub_thermal_zone=50024 gpu_thermal_zone=49432 npu_thermal_zone=49432 ddr_thermal_zone=49802 axp2202-usb=38700 
+===== BENCH billetes FP32, 4 hilos (4-7), 100 runs =====
+2026-11-28T20:35:58-05:00
+{
+  "model": "billetes_yolov8n.onnx",
+  "model_bytes": 12778085,
+  "ort": "1.32.0",
+  "providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "threads": 4,
+  "cpus_requested": "4-7",
+  "affinity": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "input": {
+    "name": "images",
+    "shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "type": "tensor(float)"
+  },
+  "outputs": [
+    {
+      "name": "output0",
+      "shape": [
+        1,
+        10,
+        8400
+      ]
+    }
+  ],
+  "load_ms": 123.6,
+  "warmup": 20,
+  "runs": 100,
+  "median_ms": 511.33,
+  "mean_ms": 509.22,
+  "p95_ms": 516.28,
+  "p99_ms": 520.79,
+  "min_ms": 498.94,
+  "max_ms": 520.79,
+  "stdev_ms": 5.41,
+  "fps_median": 1.96,
+  "rss_after_warmup_kb": 130860,
+  "rss_peak_kb": 130860,
+  "rss_peak_mb": 127.8,
+  "rss_current_mb": 127.8,
+  "temp_before": {
+    "cpul_thermal_zone": 52.02,
+    "cpub_thermal_zone": 50.99,
+    "gpu_thermal_zone": 50.02,
+    "npu_thermal_zone": 50.02,
+    "ddr_thermal_zone": 50.39,
+    "axp2202-usb": 38.1
+  },
+  "temp_after": {
+    "cpul_thermal_zone": 67.02,
+    "cpub_thermal_zone": 69.09,
+    "gpu_thermal_zone": 63.38,
+    "npu_thermal_zone": 63.38,
+    "ddr_thermal_zone": 65.39,
+    "axp2202-usb": 40.4
+  },
+  "freq_before": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "freq_after": {
+    "policy0": {
+      "cur_khz": 408000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "load_before": [
+    0.62,
+    0.92,
+    0.47
+  ],
+  "load_after": [
+    2.76,
+    1.48,
+    0.69
+  ]
+}
+===== ENFRIAMIENTO 120 s =====
+2026-11-28T20:37:11-05:00
+t=15s cpul_thermal_zone=56940 cpub_thermal_zone=57005 gpu_thermal_zone=56355 npu_thermal_zone=56355 ddr_thermal_zone=56485 axp2202-usb=41600 
+t=30s cpul_thermal_zone=54760 cpub_thermal_zone=54316 gpu_thermal_zone=54020 npu_thermal_zone=54168 ddr_thermal_zone=54020 axp2202-usb=41000 
+t=45s cpul_thermal_zone=53354 cpub_thermal_zone=53354 gpu_thermal_zone=53206 npu_thermal_zone=53206 ddr_thermal_zone=52910 axp2202-usb=41000 
+t=60s cpul_thermal_zone=52392 cpub_thermal_zone=52170 gpu_thermal_zone=52170 npu_thermal_zone=52170 ddr_thermal_zone=51578 axp2202-usb=40400 
+t=75s cpul_thermal_zone=51578 cpub_thermal_zone=51356 gpu_thermal_zone=51356 npu_thermal_zone=51430 ddr_thermal_zone=50764 axp2202-usb=39800 
+t=90s cpul_thermal_zone=51356 cpub_thermal_zone=51134 gpu_thermal_zone=50764 npu_thermal_zone=50764 ddr_thermal_zone=50986 axp2202-usb=39300 
+t=105s cpul_thermal_zone=50838 cpub_thermal_zone=50468 gpu_thermal_zone=50616 npu_thermal_zone=50616 ddr_thermal_zone=50764 axp2202-usb=39300 
+t=120s cpul_thermal_zone=50542 cpub_thermal_zone=50024 gpu_thermal_zone=49580 npu_thermal_zone=49580 ddr_thermal_zone=49802 axp2202-usb=39300 
+===== BENCH billetes PODADO 10% FP32, 8 hilos (0-7) =====
+2026-11-28T20:39:13-05:00
+{
+  "model": "billetes_yolov8n_pruned10.onnx",
+  "model_bytes": 10274083,
+  "ort": "1.32.0",
+  "providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "threads": 8,
+  "cpus_requested": "0-7",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "input": {
+    "name": "images",
+    "shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "type": "tensor(float)"
+  },
+  "outputs": [
+    {
+      "name": "output0",
+      "shape": [
+        1,
+        10,
+        8400
+      ]
+    },
+    {
+      "name": "onnx::Reshape_705",
+      "shape": [
+        1,
+        64,
+        8400
+      ]
+    },
+    {
+      "name": "onnx::Sigmoid_758",
+      "shape": [
+        1,
+        6,
+        8400
+      ]
+    },
+    {
+      "name": "onnx::Conv_598",
+      "shape": [
+        1,
+        56,
+        80,
+        80
+      ]
+    },
+    {
+      "name": "onnx::Conv_624",
+      "shape": [
+        1,
+        112,
+        40,
+        40
+      ]
+    },
+    {
+      "name": "onnx::Conv_650",
+      "shape": [
+        1,
+        224,
+        20,
+        20
+      ]
+    }
+  ],
+  "load_ms": 136.1,
+  "warmup": 20,
+  "runs": 100,
+  "median_ms": 318.71,
+  "mean_ms": 386.41,
+  "p95_ms": 694.11,
+  "p99_ms": 762.49,
+  "min_ms": 317.35,
+  "max_ms": 762.49,
+  "stdev_ms": 137.46,
+  "fps_median": 3.14,
+  "rss_after_warmup_kb": 120796,
+  "rss_peak_kb": 122232,
+  "rss_peak_mb": 119.4,
+  "rss_current_mb": 119.4,
+  "temp_before": {
+    "cpul_thermal_zone": 51.43,
+    "cpub_thermal_zone": 52.84,
+    "gpu_thermal_zone": 50.02,
+    "npu_thermal_zone": 50.02,
+    "ddr_thermal_zone": 50.91,
+    "axp2202-usb": 38.7
+  },
+  "temp_after": {
+    "cpul_thermal_zone": 78.0,
+    "cpub_thermal_zone": 78.33,
+    "gpu_thermal_zone": 71.24,
+    "npu_thermal_zone": 71.24,
+    "ddr_thermal_zone": 76.11,
+    "axp2202-usb": 45.0
+  },
+  "freq_before": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "freq_after": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "load_before": [
+    0.3,
+    0.95,
+    0.6
+  ],
+  "load_after": [
+    4.37,
+    1.94,
+    0.95
+  ]
+}
+===== ENFRIAMIENTO 120 s =====
+2026-11-28T20:40:13-05:00
+t=15s cpul_thermal_zone=59995 cpub_thermal_zone=59800 gpu_thermal_zone=58955 npu_thermal_zone=58955 ddr_thermal_zone=59800 axp2202-usb=43300 
+t=30s cpul_thermal_zone=55315 cpub_thermal_zone=55120 gpu_thermal_zone=54990 npu_thermal_zone=54990 ddr_thermal_zone=54795 axp2202-usb=42700 
+t=45s cpul_thermal_zone=54908 cpub_thermal_zone=54390 gpu_thermal_zone=54686 npu_thermal_zone=54686 ddr_thermal_zone=54760 axp2202-usb=42100 
+t=60s cpul_thermal_zone=53724 cpub_thermal_zone=53798 gpu_thermal_zone=53354 npu_thermal_zone=53354 ddr_thermal_zone=53354 axp2202-usb=42100 
+t=75s cpul_thermal_zone=52910 cpub_thermal_zone=52984 gpu_thermal_zone=52614 npu_thermal_zone=52614 ddr_thermal_zone=52466 axp2202-usb=41600 
+t=90s cpul_thermal_zone=52170 cpub_thermal_zone=52022 gpu_thermal_zone=51726 npu_thermal_zone=51726 ddr_thermal_zone=52022 axp2202-usb=41000 
+t=105s cpul_thermal_zone=51726 cpub_thermal_zone=51578 gpu_thermal_zone=51356 npu_thermal_zone=51356 ddr_thermal_zone=51060 axp2202-usb=40400 
+t=120s cpul_thermal_zone=51282 cpub_thermal_zone=51356 gpu_thermal_zone=50986 npu_thermal_zone=50986 ddr_thermal_zone=51060 axp2202-usb=40400 
+===== BENCH billetes INT8, 8 hilos (0-7) =====
+2026-11-28T20:42:16-05:00
+{
+  "model": "billetes_yolov8n_int8.onnx",
+  "model_bytes": 3576453,
+  "ort": "1.32.0",
+  "providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "threads": 8,
+  "cpus_requested": "0-7",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "input": {
+    "name": "images",
+    "shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "type": "tensor(float)"
+  },
+  "outputs": [
+    {
+      "name": "output0",
+      "shape": [
+        1,
+        10,
+        8400
+      ]
+    }
+  ],
+  "load_ms": 441.4,
+  "warmup": 20,
+  "runs": 100,
+  "median_ms": 220.44,
+  "mean_ms": 228.16,
+  "p95_ms": 297.85,
+  "p99_ms": 455.23,
+  "min_ms": 219.61,
+  "max_ms": 455.23,
+  "stdev_ms": 31.35,
+  "fps_median": 4.54,
+  "rss_after_warmup_kb": 135312,
+  "rss_peak_kb": 137012,
+  "rss_peak_mb": 133.8,
+  "rss_current_mb": 133.8,
+  "temp_before": {
+    "cpul_thermal_zone": 53.13,
+    "cpub_thermal_zone": 52.69,
+    "gpu_thermal_zone": 51.65,
+    "npu_thermal_zone": 51.65,
+    "ddr_thermal_zone": 52.39,
+    "axp2202-usb": 39.8
+  },
+  "temp_after": {
+    "cpul_thermal_zone": 74.49,
+    "cpub_thermal_zone": 75.47,
+    "gpu_thermal_zone": 68.38,
+    "npu_thermal_zone": 68.38,
+    "ddr_thermal_zone": 74.03,
+    "axp2202-usb": 45.0
+  },
+  "freq_before": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "freq_after": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "load_before": [
+    0.5,
+    1.23,
+    0.82
+  ],
+  "load_after": [
+    3.06,
+    1.77,
+    1.01
+  ]
+}
+===== ENFRIAMIENTO 120 s =====
+2026-11-28T20:43:05-05:00
+t=15s cpul_thermal_zone=56875 cpub_thermal_zone=56550 gpu_thermal_zone=55380 npu_thermal_zone=55380 ddr_thermal_zone=56680 axp2202-usb=42700 
+t=30s cpul_thermal_zone=54612 cpub_thermal_zone=54538 gpu_thermal_zone=53798 npu_thermal_zone=53798 ddr_thermal_zone=53946 axp2202-usb=42100 
+t=45s cpul_thermal_zone=53280 cpub_thermal_zone=53428 gpu_thermal_zone=53132 npu_thermal_zone=53132 ddr_thermal_zone=52688 axp2202-usb=41600 
+t=60s cpul_thermal_zone=52540 cpub_thermal_zone=52392 gpu_thermal_zone=51800 npu_thermal_zone=51800 ddr_thermal_zone=51800 axp2202-usb=41000 
+t=75s cpul_thermal_zone=52096 cpub_thermal_zone=51948 gpu_thermal_zone=51504 npu_thermal_zone=51504 ddr_thermal_zone=51134 axp2202-usb=41000 
+t=90s cpul_thermal_zone=51134 cpub_thermal_zone=51356 gpu_thermal_zone=50912 npu_thermal_zone=50912 ddr_thermal_zone=50764 axp2202-usb=40400 
+t=105s cpul_thermal_zone=50838 cpub_thermal_zone=50838 gpu_thermal_zone=50468 npu_thermal_zone=50468 ddr_thermal_zone=50468 axp2202-usb=39800 
+t=120s cpul_thermal_zone=50764 cpub_thermal_zone=51134 gpu_thermal_zone=50394 npu_thermal_zone=50394 ddr_thermal_zone=50616 axp2202-usb=39300 
+===== BENCH billetes INT8, 4 hilos (4-7) =====
+2026-11-28T20:45:07-05:00
+{
+  "model": "billetes_yolov8n_int8.onnx",
+  "model_bytes": 3576453,
+  "ort": "1.32.0",
+  "providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "threads": 4,
+  "cpus_requested": "4-7",
+  "affinity": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "input": {
+    "name": "images",
+    "shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "type": "tensor(float)"
+  },
+  "outputs": [
+    {
+      "name": "output0",
+      "shape": [
+        1,
+        10,
+        8400
+      ]
+    }
+  ],
+  "load_ms": 439.4,
+  "warmup": 20,
+  "runs": 100,
+  "median_ms": 265.82,
+  "mean_ms": 263.81,
+  "p95_ms": 266.74,
+  "p99_ms": 271.46,
+  "min_ms": 255.24,
+  "max_ms": 271.46,
+  "stdev_ms": 4.3,
+  "fps_median": 3.76,
+  "rss_after_warmup_kb": 136396,
+  "rss_peak_kb": 137836,
+  "rss_peak_mb": 134.6,
+  "rss_current_mb": 134.6,
+  "temp_before": {
+    "cpul_thermal_zone": 52.98,
+    "cpub_thermal_zone": 51.73,
+    "gpu_thermal_zone": 50.99,
+    "npu_thermal_zone": 50.99,
+    "ddr_thermal_zone": 51.95,
+    "axp2202-usb": 39.3
+  },
+  "temp_after": {
+    "cpul_thermal_zone": 65.13,
+    "cpub_thermal_zone": 66.3,
+    "gpu_thermal_zone": 61.49,
+    "npu_thermal_zone": 61.49,
+    "ddr_thermal_zone": 64.22,
+    "axp2202-usb": 41.0
+  },
+  "freq_before": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "freq_after": {
+    "policy0": {
+      "cur_khz": 408000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "load_before": [
+    0.43,
+    1.12,
+    0.87
+  ],
+  "load_after": [
+    1.84,
+    1.39,
+    0.97
+  ]
+}
+===== RESTAURANDO CONTENEDORES =====
+2026-11-28T20:45:48-05:00
+sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper
+sudo: a password is required
+exit_compose=1
+===== VERIFICACIÓN POST-RESTAURACIÓN =====
+2026-11-28T20:45:50-05:00
+
+tam-db health=unhealthy
+tam-rag health=unhealthy
+tam-labs health=unhealthy
+tam-labs HTTP 000
+caddy HTTP 200
+               total        used        free      shared  buff/cache   available
+Mem:            3848        1090         570          68        2309        2758
+Swap:           1924          77        1846
+cpul_thermal_zone=57135
+cpub_thermal_zone=56940
+gpu_thermal_zone=55835
+npu_thermal_zone=55835
+ddr_thermal_zone=56355
+axp2202-usb=41600
+===== RESTAURANDO CON docker start =====
+2026-11-28T20:45:59-05:00
+tam-db
+tam-db health=healthy
+tam-rag
+tam-rag health=healthy
+tam-labs
+tam-labs health=healthy
+
+tam-rag	Up 12 seconds (healthy)
+tam-labs	Up 5 seconds (healthy)
+tam-db	Up 19 seconds (healthy)
+tam-labs HTTP 200
+caddy HTTP 200
+               total        used        free      shared  buff/cache   available
+Mem:            3848        1433         225         149        2392        2415
+Swap:           1924          77        1846

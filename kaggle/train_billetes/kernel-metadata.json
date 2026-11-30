@@ -1,0 +1,15 @@
+{
+  "id": "juandavid03/billetes-yolov8n-train",
+  "title": "billetes-yolov8n-train",
+  "code_file": "train_billetes.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "juandavid03/billetes-det-v1-payload"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

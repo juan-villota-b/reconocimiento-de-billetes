@@ -1,0 +1,19 @@
+{
+  "model": "experiments/opt/b2/res384/mixed/box_fp32.onnx",
+  "size_mb": 4.6,
+  "input_shape": [
+    1,
+    3,
+    384,
+    384
+  ],
+  "threads": 8,
+  "warmup": 20,
+  "runs": 100,
+  "load_ms": 60.1,
+  "median_ms": 22.99,
+  "p95_ms": 28.77,
+  "min_ms": 21.91,
+  "max_ms": 31.06,
+  "rss_peak_mb": 98.5
+}

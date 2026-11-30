@@ -1,0 +1,98 @@
+{
+  "source_model": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/models/baseline/billetes_yolov8n_best.pt",
+  "source_sha256": "ef2fa9d6d482815621991708a1feccf248690671bf55eccdf73bf1fc8c69de93",
+  "pruning_ratio": 0.1,
+  "round_to": 1,
+  "data": "/home/juan-david/Documentos/Semestre_VIII/Optimizaci\u00f3n/Proyecto Optimizacion/dataset/billetes_det_v1/data.yaml",
+  "split": "val",
+  "imgsz": 640,
+  "before": {
+    "macs": 4351858400,
+    "params": 3139218
+  },
+  "c2f_v2_max_abs_diff": 0.00018310546875,
+  "num_groups": 7,
+  "forward_ok": true,
+  "after_prune": {
+    "macs": 4271911200,
+    "params": 3028968,
+    "param_ratio": 0.9649,
+    "mac_ratio": 0.9816
+  },
+  "metrics": {
+    "map50_95": 0.6411337383285317,
+    "map50": 0.7624227067241246,
+    "precision": 0.6548760137838304,
+    "recall": 0.6939636227207018,
+    "per_class": {
+      "100000": {
+        "map50_95": 0.4625139437448378,
+        "ap50": 0.5889619205871445,
+        "precision": 0.23296238152896698,
+        "recall": 0.9538904899135446
+      },
+      "5000": {
+        "map50_95": 0.7582353425955499,
+        "ap50": 0.8535323969440965,
+        "precision": 0.5962567730399998,
+        "recall": 0.8657142857142858
+      },
+      "50000": {
+        "map50_95": 0.6977611032084172,
+        "ap50": 0.8526326313377677,
+        "precision": 0.7017555146644201,
+        "recall": 0.851063829787234
+      },
+      "10000": {
+        "map50_95": 0.8187753054499887,
+        "ap50": 0.960251572561733,
+        "precision": 1.0,
+        "recall": 0.5384784142202629
+      },
+      "2000": {
+        "map50_95": 0.4437885756852447,
+        "ap50": 0.4926019103427255,
+        "precision": 0.652228412419499,
+        "recall": 0.2546347166888835
+      },
+      "20000": {
+        "map50_95": 0.6657281592871522,
+        "ap50": 0.8265558085712802,
+        "precision": 0.7460530010500963,
+        "recall": 0.7
+      }
+    }
+  },
+  "onnx": {
+    "path": "experiments/opt/prune_ignore_c2f/billetes_yolov8n_pruned10.onnx",
+    "mb": 12.32,
+    "inputs": [
+      [
+        "images",
+        [
+          1,
+          3,
+          640,
+          640
+        ]
+      ]
+    ],
+    "outputs": [
+      [
+        "output0",
+        [
+          1,
+          10,
+          8400
+        ]
+      ]
+    ]
+  },
+  "onnx_parity_max_abs": 0.00048828125,
+  "ort_pc": {
+    "median_ms": 35.71,
+    "p95_ms": 39.27,
+    "min_ms": 33.2,
+    "max_ms": 74.26
+  }
+}

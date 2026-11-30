@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anatomía · Billetes</title>
+  <meta name="description" content="Kernels, matrices de pesos, cuantización INT8 y mapas de activación del detector de billetes.">
+  <link rel="stylesheet" href="static/app.css?v=1.2.0">
+  <link rel="stylesheet" href="static/anatomia.css?v=1.2.0">
+  <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href=".">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        Billetes <small>laboratorio de modelos</small>
+      </a>
+      <nav class="nav" aria-label="Secciones">
+        <a href=".">Pipeline</a>
+        <a href="anatomia" aria-current="page">Anatomía</a>
+        <a href="modelo">Modelo</a>
+      </nav>
+      <span class="live" id="live" data-state="up"><i></i><span id="live-text">en línea</span></span>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">Anatomía · pesos y activaciones</p>
+          <h1>432 pesos antes de la primera caja.</h1>
+        </div>
+        <p class="intro-copy">
+          Un detector no es una caja negra: es una pila de matrices. Acá están los
+          16 filtros de la primera convolución, la matriz de pesos que los define,
+          lo que la cuantización INT8 les hace y los mapas que producen con una foto
+          real.
+        </p>
+      </section>
+
+      <section class="section" id="filtros">
+        <div class="section-head">
+          <h2>Un filtro es una matriz 3×3×3</h2>
+          <p>Cada filtro combina 27 pesos: 3 canales de color por 9 posiciones. No ve el billete completo.</p>
+        </div>
+        <div class="anatomy-pair">
+          <figure class="anatomy-figure">
+            <img id="filters-img" alt="Galería de los 16 filtros de la primera convolución">
+            <figcaption>
+              16 filtros. Cada grupo de tres cuadros es un filtro: R, G y B.
+              <strong>Azul = peso negativo; rojo = positivo; papel = cero.</strong>
+            </figcaption>
+          </figure>
+          <figure class="anatomy-figure">
+            <img id="weights-img" alt="Matriz de pesos 16 por 27 de la primera convolución">
+            <figcaption>
+              La misma información como matriz: 16 filas (filtros) × 27 columnas
+              (3 canales × 9 posiciones). La escala es simétrica al máximo |w|.
+            </figcaption>
+          </figure>
+        </div>
+        <div class="kv anatomy-kv" id="first-stats"></div>
+        <div class="callout anatomy-callout">
+          <strong>La convolución no “mira” la imagen entera.</strong> Desliza cada
+          filtro por el lienzo de 640×640 con paso 2 y produce 16 mapas de 320×320.
+          Cada mapa es la respuesta de un filtro a una vecindad de 3×3.
+        </div>
+      </section>
+
+      <section class="section" id="clases">
+        <div class="section-head">
+          <h2>La cabeza de clases</h2>
+          <p>Seis clasificadores lineales de 80 pesos. No hay una segunda red.</p>
+        </div>
+        <figure class="anatomy-figure anatomy-wide">
+          <img id="class-head-img" alt="Matriz de pesos de la cabeza de clases, 6 por 80">
+          <figcaption>
+            Cada fila es la plantilla lineal de una denominación sobre las 80
+            features del cuello. Las seis filas se evalúan en cada una de las 8.400
+            anclas; la clase es el argmax.
+          </figcaption>
+        </figure>
+        <div class="kv anatomy-kv" id="class-stats"></div>
+        <div class="callout anatomy-callout">
+          <strong>Una sola pasada.</strong> La caja y la clase salen de la misma
+          fila de la salida. No se recorta el billete ni se pasa por un segundo
+          modelo; por eso el detector es rápido y por eso una clase puede competir
+          con otra en la misma ancla.
+        </div>
+      </section>
+
+      <section class="section" id="int8">
+        <div class="section-head">
+          <h2>Qué cambia INT8</h2>
+          <p>QDQ por canal: cada peso se redondea a 256 niveles con su propia escala.</p>
+        </div>
+        <div class="anatomy-triple">
+          <figure class="anatomy-figure">
+            <img id="int8-fp32-img" alt="Matriz de pesos FP32">
+            <figcaption>FP32 · 16×27</figcaption>
+          </figure>
+          <figure class="anatomy-figure">
+            <img id="int8-int8-img" alt="Matriz de pesos INT8 decuantizados">
+            <figcaption>INT8 decuantizado · mismo rango</figcaption>
+          </figure>
+          <figure class="anatomy-figure">
+            <img id="int8-error-img" alt="Matriz de error absoluto entre FP32 e INT8">
+            <figcaption>|FP32 − INT8| · escala independiente</figcaption>
+          </figure>
+        </div>
+        <div class="anatomy-stack">
+          <figure class="anatomy-figure">
+            <img id="hist-img" alt="Histogramas de pesos FP32 e INT8">
+            <figcaption>La distribución casi no cambia; los pesos toman niveles discretos.</figcaption>
+          </figure>
+          <figure class="anatomy-figure">
+            <img id="scales-img" alt="Escalas por canal de la cuantización INT8">
+            <figcaption>Una escala por canal de salida: 16 canales, 16 escalas.</figcaption>
+          </figure>
+        </div>
+        <div class="kv anatomy-kv" id="quant-stats"></div>
+        <div class="callout anatomy-callout">
+          <strong>El error es pequeño, pero no es cero.</strong> En esta capa el
+          error máximo ronda 0.09. La ventaja de INT8 no es la precisión: es el
+          tamaño (3.58 MB vs 12.78 MB) y la velocidad en la A55, donde usa kernels
+          dotprod. En un PC x86 puede ser más lento.
+        </div>
+      </section>
+
+      <section class="section" id="activaciones">
+        <div class="section-head">
+          <h2>Lo que ve esta imagen</h2>
+          <p>La misma foto de dos billetes, atravesando las primeras capas del detector.</p>
+        </div>
+        <div class="anatomy-sample">
+          <img id="sample-img" alt="Foto de dos billetes usada para las activaciones">
+          <p>
+            <strong>Muestra:</strong> <span id="sample-caption">—</span>.
+            La sonda repite solo las primeras capas; no dibuja cajas ni sustituye la
+            inferencia completa. Cada mapa se estira a su propio rango.
+          </p>
+        </div>
+        <div class="activation-grid" id="activation-grid"></div>
+        <p class="note">
+          <strong>Cómo se lee.</strong> Un mapa brillante significa que ese filtro
+          encontró el patrón al que responde. Los primeros mapas conservan bordes y
+          color; los más profundos responden a texturas y partes del billete. El
+          color no es una probabilidad. Para ver los mapas de tu propia foto, usá
+          <a href=".">el pipeline</a>.
+        </p>
+      </section>
+
+      <section class="section" id="capas">
+        <div class="section-head">
+          <h2>Capas seleccionadas</h2>
+          <p>Formas y parámetros de los bloques que explican el recorrido.</p>
+        </div>
+        <div class="layer-scroll">
+          <table class="table layer-table">
+            <caption class="sr-only">Capas seleccionadas del detector</caption>
+            <thead>
+              <tr><th>Bloque</th><th>Tipo</th><th>Salida</th><th>Parámetros</th><th>Nota</th></tr>
+            </thead>
+            <tbody id="layer-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="lectura">
+        <div class="section-head">
+          <h2>Cómo se lee todo esto</h2>
+          <p>Tres ideas que evitan malinterpretar las imágenes.</p>
+        </div>
+        <ul class="limits">
+          <li><span>01</span><div><strong>Un kernel no es una imagen.</strong> Es una matriz de pesos que se desliza. La galería muestra esos pesos; los mapas de activación muestran la respuesta a una foto concreta.</div></li>
+          <li><span>02</span><div><strong>Los mapas no son probabilidades.</strong> Cada mapa se normaliza a su propio mínimo y máximo para que se vea. La confianza real está en la salida del detector, no en el color.</div></li>
+          <li><span>03</span><div><strong>La sonda no detecta.</strong> Es una copia truncada de las primeras capas, solo para mirar. La detección completa, con NMS y cajas, está en el pipeline.</div></li>
+        </ul>
+        <p class="error-box" id="anatomy-error" role="alert" hidden></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>YOLOv8n · 3.139.218 parámetros · 6 denominaciones</span>
+      <span id="anatomy-footer">Anatomía · cargando…</span>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="wrap"><p class="error-box">Esta página necesita JavaScript para leer los pesos.</p></div>
+  </noscript>
+  <script src="static/shared.js?v=1.2.0"></script>
+  <script src="static/anatomia.js?v=1.2.0"></script>
+</body>
+</html>

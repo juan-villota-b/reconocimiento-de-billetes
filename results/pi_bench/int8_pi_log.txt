@@ -1,0 +1,8 @@
+--- yolov8n_int8.onnx t=8 c=0-7 ---
+{'median_ms': 228.99, 'p95_ms': 308.9, 'p99_ms': 393.35, 'min_ms': 228.06, 'max_ms': 393.35, 'fps_median': 4.37, 'rss_peak_mb': 134.4}
+--- yolov8n_int8.onnx t=4 c=4-7 ---
+{'median_ms': 272.57, 'p95_ms': 279.98, 'p99_ms': 285.97, 'min_ms': 262.14, 'max_ms': 285.97, 'fps_median': 3.67, 'rss_peak_mb': 134.5}
+--- yolov8n_pruned10_int8.onnx t=8 c=0-7 ---
+{'median_ms': 210.02, 'p95_ms': 330.2, 'p99_ms': 530.68, 'min_ms': 205.52, 'max_ms': 530.68, 'fps_median': 4.76, 'rss_peak_mb': 128.1}
+--- yolov8n_pruned10_int8.onnx t=4 c=4-7 ---
+{'median_ms': 246.87, 'p95_ms': 252.43, 'p99_ms': 260.52, 'min_ms': 236.65, 'max_ms': 260.52, 'fps_median': 4.05, 'rss_peak_mb': 128.1}

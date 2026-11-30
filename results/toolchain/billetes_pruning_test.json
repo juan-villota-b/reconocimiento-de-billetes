@@ -1,0 +1,31 @@
+{
+  "source_model": "models/baseline/billetes_yolov8n_best.pt",
+  "pruning_ratio": 0.1,
+  "before": {
+    "macs": 4351858400,
+    "params": 3139218
+  },
+  "c2f_v2_ok": true,
+  "c2f_v2_max_abs_diff": 0.000152587890625,
+  "after_c2f_v2": {
+    "macs": 4351858400,
+    "params": 3139218
+  },
+  "num_groups": 45,
+  "forward_ok": true,
+  "after_prune": {
+    "macs": 3479768800,
+    "params": 2519234,
+    "param_ratio": 0.8025,
+    "mac_ratio": 0.7996
+  },
+  "pruned_pt_mb": 10.4,
+  "onnx_ok": true,
+  "onnx_mb": 10.27,
+  "ort_pc": {
+    "median_ms": 27.52,
+    "p95_ms": 31.57,
+    "min_ms": 25.15,
+    "max_ms": 34.11
+  }
+}

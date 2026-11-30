@@ -1,0 +1,28 @@
+{
+  "source": "models/baseline/billetes_yolov8n.onnx",
+  "output": "results/quant/billetes_yolov8n_int8.onnx",
+  "preprocess_ok": true,
+  "calib_images": 100,
+  "size_mb": 3.58,
+  "nodes": 606,
+  "op_types_top": {
+    "DequantizeLinear": 250,
+    "QuantizeLinear": 123,
+    "Conv": 64,
+    "Sigmoid": 58,
+    "Mul": 58,
+    "Concat": 17,
+    "Split": 8,
+    "Add": 8,
+    "Reshape": 8,
+    "MaxPool": 3,
+    "Resize": 2,
+    "Slice": 2,
+    "Sub": 2,
+    "Transpose": 1,
+    "Softmax": 1
+  },
+  "quantize_linear": 123,
+  "dequantize_linear": 250,
+  "qlinearconv": 0
+}

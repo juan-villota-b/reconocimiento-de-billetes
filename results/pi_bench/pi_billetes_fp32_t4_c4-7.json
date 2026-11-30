@@ -1,0 +1,102 @@
+{
+  "model": "billetes_yolov8n.onnx",
+  "model_bytes": 12778085,
+  "ort": "1.32.0",
+  "providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "threads": 4,
+  "cpus_requested": "4-7",
+  "affinity": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "input": {
+    "name": "images",
+    "shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "type": "tensor(float)"
+  },
+  "outputs": [
+    {
+      "name": "output0",
+      "shape": [
+        1,
+        10,
+        8400
+      ]
+    }
+  ],
+  "load_ms": 123.6,
+  "warmup": 20,
+  "runs": 100,
+  "median_ms": 511.33,
+  "mean_ms": 509.22,
+  "p95_ms": 516.28,
+  "p99_ms": 520.79,
+  "min_ms": 498.94,
+  "max_ms": 520.79,
+  "stdev_ms": 5.41,
+  "fps_median": 1.96,
+  "rss_after_warmup_kb": 130860,
+  "rss_peak_kb": 130860,
+  "rss_peak_mb": 127.8,
+  "rss_current_mb": 127.8,
+  "temp_before": {
+    "cpul_thermal_zone": 52.02,
+    "cpub_thermal_zone": 50.99,
+    "gpu_thermal_zone": 50.02,
+    "npu_thermal_zone": 50.02,
+    "ddr_thermal_zone": 50.39,
+    "axp2202-usb": 38.1
+  },
+  "temp_after": {
+    "cpul_thermal_zone": 67.02,
+    "cpub_thermal_zone": 69.09,
+    "gpu_thermal_zone": 63.38,
+    "npu_thermal_zone": 63.38,
+    "ddr_thermal_zone": 65.39,
+    "axp2202-usb": 40.4
+  },
+  "freq_before": {
+    "policy0": {
+      "cur_khz": 1416000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "freq_after": {
+    "policy0": {
+      "cur_khz": 408000,
+      "max_khz": 1416000,
+      "governor": "ondemand"
+    },
+    "policy4": {
+      "cur_khz": 1800000,
+      "max_khz": 1800000,
+      "governor": "ondemand"
+    }
+  },
+  "load_before": [
+    0.62,
+    0.92,
+    0.47
+  ],
+  "load_after": [
+    2.76,
+    1.48,
+    0.69
+  ]
+}

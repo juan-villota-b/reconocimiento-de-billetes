@@ -1,0 +1,8 @@
+# Overlay for the Orange Pi 4A: board label and read-only sysfs probes.
+services:
+  billetes-lab:
+    environment:
+      DEVICE_LABEL: "Orange Pi 4A"
+    volumes:
+      - /sys/class/thermal:/host/thermal:ro
+      - /sys/devices/system/cpu:/host/cpu:ro

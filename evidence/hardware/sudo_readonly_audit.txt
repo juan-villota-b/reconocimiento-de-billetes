@@ -1,0 +1,264 @@
+=== SUDO ===
+uid=0(root) gid=0(root) groups=0(root)
+=== MMC TYPE ===
+type=SD
+name=SD32G
+manfid=0x00009f
+oemid=0x5449
+serial=0x92c002b9
+date=04/2023
+fwrev=0x1
+hwrev=0x6
+=== MMC IOS ===
+[/sys/kernel/debug/mmc1/ios]
+clock:		150000000 Hz
+vdd:		23 (3.5 ~ 3.6 V)
+bus mode:	2 (push-pull)
+chip select:	0 (don't care)
+power mode:	2 (on)
+bus width:	2 (4 bits)
+timing spec:	6 (sd uhs SDR104)
+signal voltage:	1 (1.80 V)
+driver type:	0 (driver type B)
+[/sys/kernel/debug/mmc0/ios]
+clock:		0 Hz
+vdd:		0 (invalid)
+bus mode:	2 (push-pull)
+chip select:	0 (don't care)
+power mode:	0 (off)
+bus width:	0 (1 bits)
+timing spec:	0 (legacy)
+signal voltage:	0 (3.30 V)
+driver type:	0 (driver type B)
+=== PARTITIONS ===
+Disk /dev/mmcblk1: 29.14 GiB, 31293702144 bytes, 61120512 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x4efc7e9e
+
+Device         Boot Start      End  Sectors  Size Id Type
+/dev/mmcblk1p1      40960 60489727 60448768 28.8G 83 Linux
+=== READ SPEED 256MB DIRECT ===
+256+0 records out
+268435456 bytes (268 MB, 256 MiB) copied, 3.9507 s, 67.9 MB/s
+=== DMESG NPU/GPU/MMC ===
+[    7.193217] npu[17e][17e] vipcore, platform device compatible=allwinner,npu
+[    7.199974] npu[17e][17e] vipcore, platform driver device=0xffffff80c0f19410
+[    7.200007] npu[17e][17e] vipcore irq number is 109.
+[    7.211157] npu[17e][17e] NPU Use VF3, use freq 696
+[    7.211980] npu[17e][17e] Want set npu vol(1000000) now vol(1000000)
+[    7.212022] NPU AXI RST NULL
+[    7.212025] NPU AHB RST NULL
+[    7.221945] npu[17e][17e] core_0, request irqline=109, name=vipcore_0
+[    7.222040] npu[17e][17e] vipcore, allocate page for video memory, size: 0x2000000bytes
+[    7.222045] npu[17e][17e] vipcore, video memory heap size is more than 4Mbyte,only can allocate 4M byte from page
+[    7.222076] npu[17e][17e] vipcore, cpu_physical=0x108c00000, vip_physical=0x108c00000, vip_memsize=0x400000
+[    7.223173] npu[17e][17e] VIPLite driver version 1.13.0.0-AW-2023-01-09
+[   25.005044] sunxi:sunxi_pd_test-0.pd-npu-test:[WARN]: runtime_suspend disable clock
+=== NPU PLATFORM ===
+total 0
+lrwxrwxrwx 1 root root    0 Nov 28 02:17 driver -> ../../../../bus/platform/drivers/vipcore
+-rw-r--r-- 1 root root 4096 Nov 28 02:17 driver_override
+-r--r--r-- 1 root root 4096 Nov 28 02:17 modalias
+lrwxrwxrwx 1 root root    0 Nov 28 02:17 of_node -> ../../../../firmware/devicetree/base/soc@3000000/npu@7122000
+drwxr-xr-x 2 root root    0 Nov 28 02:13 power
+lrwxrwxrwx 1 root root    0 Nov 28 02:17 subsystem -> ../../../../bus/platform
+lrwxrwxrwx 1 root root    0 Nov 28 02:17 supplier:i2c:6-0036 -> ../../../virtual/devlink/i2c:6-0036--platform:7122000.npu
+lrwxrwxrwx 1 root root    0 Nov 28 02:17 supplier:platform:2001000.ccu -> ../../../virtual/devlink/platform:2001000.ccu--platform:7122000.npu
+lrwxrwxrwx 1 root root    0 Nov 28 02:17 supplier:platform:7001400.power-management:power-controller -> ../../../virtual/devlink/platform:7001400.power-management:power-controller--platform:7122000.npu
+lrwxrwxrwx 1 root root    0 Nov 28 02:17 supplier:platform:7102000.mcu_ccu -> ../../../virtual/devlink/platform:7102000.mcu_ccu--platform:7122000.npu
+lrwxrwxrwx 1 root root    0 Nov 28 02:17 supplier:regulator:regulator.10 -> ../../../virtual/devlink/regulator:regulator.10--platform:7122000.npu
+-rw-r--r-- 1 root root 4096 Nov 28 02:17 uevent
+DRIVER=vipcore
+OF_NAME=npu
+OF_FULLNAME=/soc@3000000/npu@7122000
+OF_TYPE=npu
+OF_COMPATIBLE_0=allwinner,npu
+OF_COMPATIBLE_N=1
+MODALIAS=of:NnpuTnpuCallwinner,npu
+=== NPU DRIVER ===
+/sys/bus/platform/drivers/vipcore
+filename:       /lib/modules/5.15.147-sun55iw3/kernel/bsp/drivers/npu/aw_nna_vip/vipcore.ko
+license:        Dual MIT/GPL
+description:    NPU driver
+author:         VeriSilicon Corporation
+import_ns:      DMA_BUF
+author:         Miujiu <zhangjunjie@allwinnertech.com>
+version:        1.13.0
+srcversion:     BCB375009601663FC424052
+alias:          of:N*T*Callwinner,npuC*
+alias:          of:N*T*Callwinner,npu
+depends:        
+intree:         Y
+name:           vipcore
+vermagic:       5.15.147-sun55iw3 SMP preempt mod_unload aarch64
+parm:           major:major device number for VIP device (uint)
+parm:           pciBars: the index of each pcie bars for vip multi-core (array of uint)
+parm:           registerMemBase:AHB register base physical address of vip multi-core (array of uint)
+parm:           registerMemSize:AHB register memory size of vip multi-core (array of uint)
+parm:           registerOffset:AHB register offsets in corresponding BAR space, only for PCIE device (array of uint)
+parm:           irqLine:irq line number of vip multi-core (array of uint)
+=== NPU MODULE FILES ===
+/lib/modules/5.15.147-sun55iw3/kernel/bsp/drivers/npu/aw_nna_galcore/galcore.ko
+/lib/modules/5.15.147-sun55iw3/kernel/bsp/drivers/npu/aw_nna_vip/vipcore.ko
+=== PROC DEVICES ===
+ 13 input
+150 cedar_dev
+199 vipcore
+=== VIDEO NODES ===
+/sys/class/video4linux/v4l-subdev0 name=imx219
+/sys/class/video4linux/v4l-subdev1 name=ov13850_mipi
+/sys/class/video4linux/v4l-subdev10 name=sunxi_mipi.3
+/sys/class/video4linux/v4l-subdev11 name=sunxi_isp.0
+/sys/class/video4linux/v4l-subdev12 name=sunxi_h3a.0
+/sys/class/video4linux/v4l-subdev13 name=sunxi_isp.5
+/sys/class/video4linux/v4l-subdev14 name=sunxi_h3a.5
+/sys/class/video4linux/v4l-subdev15 name=sunxi_isp.6
+/sys/class/video4linux/v4l-subdev16 name=sunxi_h3a.6
+/sys/class/video4linux/v4l-subdev17 name=sunxi_scaler.0
+/sys/class/video4linux/v4l-subdev18 name=sunxi_scaler.4
+/sys/class/video4linux/v4l-subdev19 name=sunxi_scaler.8
+/sys/class/video4linux/v4l-subdev2 name=vin_cap.0
+/sys/class/video4linux/v4l-subdev20 name=sunxi_scaler.12
+/sys/class/video4linux/v4l-subdev21 name=sunxi_scaler.16
+/sys/class/video4linux/v4l-subdev22 name=sunxi_scaler.17
+/sys/class/video4linux/v4l-subdev3 name=vin_cap.8
+/sys/class/video4linux/v4l-subdev4 name=sunxi_csi.0
+/sys/class/video4linux/v4l-subdev5 name=sunxi_csi.1
+/sys/class/video4linux/v4l-subdev6 name=sunxi_csi.2
+/sys/class/video4linux/v4l-subdev7 name=sunxi_mipi.0
+/sys/class/video4linux/v4l-subdev8 name=sunxi_mipi.1
+/sys/class/video4linux/v4l-subdev9 name=sunxi_mipi.2
+/sys/class/video4linux/video0 name=vin_video0
+/sys/class/video4linux/video8 name=vin_video8
+=== VIPCORE SYSFS ===
+/sys/class/vipcore_class
+/sys/class/vipcore_class/vipcore
+/sys/devices/virtual/vipcore_class
+/sys/devices/virtual/vipcore_class/vipcore
+/sys/bus/platform/drivers/vipcore
+/sys/module/vipcore
+/sys/module/vipcore/drivers/platform:vipcore
+=== ZRAM ===
+2017718272
+lzo [lzo-rle] zstd 
+=== THERMAL ===
+thermal_zone0 cpul_thermal_zone 47656
+thermal_zone1 cpub_thermal_zone 48988
+thermal_zone2 gpu_thermal_zone 46546
+thermal_zone3 npu_thermal_zone 46028
+thermal_zone4 ddr_thermal_zone 47138
+thermal_zone5 axp2202-usb 35200
+=== GOVERNORS ===
+/sys/devices/system/cpu/cpufreq/policy0 gov=ondemand cur=1416000 max=1416000
+/sys/devices/system/cpu/cpufreq/policy4 gov=ondemand cur=1800000 max=1800000
+=== PMIC / POWER ===
+POWER_SUPPLY_NAME=axp2202-usb
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_TEMP=352
+POWER_SUPPLY_VOLTAGE_NOW=0
+POWER_SUPPLY_MANUFACTURER=xpower,axp2202
+POWER_SUPPLY_ONLINE=1
+POWER_SUPPLY_INPUT_CURRENT_LIMIT=2500
+POWER_SUPPLY_VOLTAGE_MIN_DESIGN=3960
+POWER_SUPPLY_SCOPE=Unknown
+=== I2C ===
+0-0010
+0-0050
+3-0010
+6-0035
+6-0036
+i2c-0
+i2c-3
+i2c-31
+i2c-6
+/sys/bus/i2c/devices/0-0010 imx219
+/sys/bus/i2c/devices/0-0050 24c16
+/sys/bus/i2c/devices/3-0010 ov13850_mipi
+/sys/bus/i2c/devices/6-0035 axp2202
+/sys/bus/i2c/devices/6-0036 axp1530
+/sys/bus/i2c/devices/i2c-0 SUNXI TWI(0x0000000002502000)
+/sys/bus/i2c/devices/i2c-3 SUNXI TWI(0x0000000002502c00)
+/sys/bus/i2c/devices/i2c-31 SUNXI HDMI
+/sys/bus/i2c/devices/i2c-6 SUNXI TWI(0x0000000007081400)
+=== CAMERA ===
+sunxi-vin ():
+	/dev/video0
+	/dev/video8
+
+Allwinner Vin (platform:sunxi-vin-media):
+	/dev/media0
+
+=== CGROUP ===
+=== KERNEL NPU CONFIG ===
+CONFIG_AW_INPUT_SENSORINIT=y
+CONFIG_AW_INPUT_CTP=y
+CONFIG_AW_INPUT_SENSOR=y
+CONFIG_AW_INPUT_MISC=y
+CONFIG_AW_INPUT_AXP2101_PEK=y
+# CONFIG_RFKILL_INPUT is not set
+CONFIG_INPUT=y
+CONFIG_INPUT_LEDS=y
+# CONFIG_INPUT_FF_MEMLESS is not set
+# CONFIG_INPUT_SPARSEKMAP is not set
+# CONFIG_INPUT_MATRIXKMAP is not set
+# CONFIG_INPUT_MOUSEDEV is not set
+# CONFIG_INPUT_JOYDEV is not set
+CONFIG_INPUT_EVDEV=y
+# CONFIG_INPUT_EVBUG is not set
+CONFIG_INPUT_KEYBOARD=y
+# CONFIG_INPUT_MOUSE is not set
+# CONFIG_INPUT_JOYSTICK is not set
+# CONFIG_INPUT_TABLET is not set
+# CONFIG_INPUT_TOUCHSCREEN is not set
+=== VIPCORE DEV ===
+ls: cannot access '/dev/galcore': No such file or directory
+crw-rw-rw- 1 root root 199, 0 Nov 25 18:56 /dev/vipcore
+total 0
+-r--r--r-- 1 root root 4096 Nov 28 02:18 dev
+drwxr-xr-x 2 root root    0 Nov 25 18:56 power
+lrwxrwxrwx 1 root root    0 Nov 28 02:18 subsystem -> ../../../../class/vipcore_class
+-rw-r--r-- 1 root root 4096 Nov 28 02:18 uevent
+=== VIPCORE UEVENT ===
+MAJOR=199
+MINOR=0
+DEVNAME=vipcore
+199:0
+=== DMESG NPU FULL ===
+[    7.193217] npu[17e][17e] vipcore, platform device compatible=allwinner,npu
+[    7.199974] npu[17e][17e] vipcore, platform driver device=0xffffff80c0f19410
+[    7.200007] npu[17e][17e] vipcore irq number is 109.
+[    7.211157] npu[17e][17e] NPU Use VF3, use freq 696
+[    7.211980] npu[17e][17e] Want set npu vol(1000000) now vol(1000000)
+[    7.211991] gckvip_drv_adjust_param 505 SUCCESS
+[    7.212022] NPU AXI RST NULL
+[    7.212025] NPU AHB RST NULL
+[    7.221945] npu[17e][17e] core_0, request irqline=109, name=vipcore_0
+[    7.222040] npu[17e][17e] vipcore, allocate page for video memory, size: 0x2000000bytes
+[    7.222045] npu[17e][17e] vipcore, video memory heap size is more than 4Mbyte,only can allocate 4M byte from page
+[    7.222076] npu[17e][17e] vipcore, cpu_physical=0x108c00000, vip_physical=0x108c00000, vip_memsize=0x400000
+[    7.223173] npu[17e][17e] VIPLite driver version 1.13.0.0-AW-2023-01-09
+[    7.319338] sunxi:vin:[ERR]: failed to get vipp16 IRQ resource
+[    7.319806] sunxi:vin:[ERR]: failed to get vipp17 IRQ resource
+[   25.005044] sunxi:sunxi_pd_test-0.pd-npu-test:[WARN]: runtime_suspend disable clock
+=== AWNN TOOLS ===
+/usr/share/aptitude/aptitude-defaults.nb
+=== NPU MEM ===
+=== GPU FREQ ===
+696000000
+696000000
+=== RAM DETAIL ===
+MemTotal:        3940856 kB
+MemAvailable:    2277604 kB
+SwapTotal:       1970424 kB
+SwapFree:        1898232 kB
+=== CONTAINER PID MEM ===
+tam-rag 506.7MiB / 768MiB
+tam-labs 10.51MiB / 256MiB
+tam-db 183.9MiB / 512MiB
+=== KERNEL TAINT ===
+4096
+=== OS PKGS ===
