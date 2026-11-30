@@ -138,7 +138,8 @@ están, la app muestra `—` y sigue funcionando.
 
 - Usuario `65532:65532`, sin capabilities, `no-new-privileges`, 128 pids.
 - Rootfs read-only; `/tmp` es un tmpfs.
-- Límites: 384 MB, 4 CPU, cuerpo de 8 MB, 16 MP, timeout de cola de 10 s.
+- Límites: 384 MB, 8 CPU, cuerpo de 8 MB, 16 MP, timeout de cola de 10 s;
+  4 hilos de inferencia por defecto (selector 1/2/4/8).
 - Sin multipart, sin archivos temporales y sin llamadas salientes.
 - CSP `default-src 'self'`, sin scripts ni estilos inline; `img-src` permite
   `data:` y `blob:` para la vista previa local.

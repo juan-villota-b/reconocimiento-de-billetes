@@ -74,15 +74,16 @@ los artefactos en la caché. Una desconexión no bloquea la placa.
 **Consecuencia.** Una petición a la vez. Es deliberado: dos inferencias
 concurrentes en 4 núcleos empeoran la latencia y la temperatura.
 
-## ADR-06 · 4 hilos y cuota de 4 CPU por defecto
+## ADR-06 · 4 hilos por defecto y cuota de 8 CPU
 
 **Contexto.** En la placa, INT8 a 8 hilos: 220 ms de mediana, p99 455 ms, 75 °C.
-A 4 hilos: 266 ms, p99 271 ms, 66 °C.
+A 4 hilos: 266 ms, p99 271 ms, 66 °C. En B2 384: 4 hilos ~115–118 ms;
+8 hilos 104–199 ms, con alta varianza.
 
-**Decisión.** Cuota de 4 CPU, `ORT_THREADS=4`, selector 1/2/4.
+**Decisión.** Cuota de 8 CPU, `ORT_THREADS=4` por defecto, selector 1/2/4/8.
 
-**Por qué.** La diferencia de mediana es 46 ms; la cola y la temperatura mejoran
-mucho. Para una demo interactiva importa más la estabilidad que el récord.
+**Por qué.** La cuota de 8 permite experimentar, pero 4 hilos es más estable;
+8 hilos no mejora de forma consistente la inferencia y sube la temperatura.
 
 **Consecuencia.** La tabla de 8 hilos queda como referencia en `/modelo`; no se
 ofrece en la UI porque la cuota no lo permite.

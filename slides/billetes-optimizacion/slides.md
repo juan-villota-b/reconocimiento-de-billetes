@@ -1289,12 +1289,17 @@ layout: default
 
 </div>
 
-<div class="mt-3 p-3 rounded-xl bg-[#111827] text-white flex items-center justify-between">
+<div class="mt-3 p-3 rounded-xl bg-[#111827] text-white flex items-center justify-between gap-4">
 <div>
 <div class="text-[15px] font-semibold">Gracias · Preguntas</div>
 <div class="text-[9px] text-slate-400">El modelo: billetes_yolov8n_int8_384.onnx · 3.48 MB · SHA-256 18aab131…</div>
+<div class="text-[8px] text-slate-400 pt-1">
+<a href="https://github.com/juan-villota-b/reconocimiento-de-billetes" class="underline">github.com/juan-villota-b/reconocimiento-de-billetes</a>
+<span class="px-1">·</span>
+<a href="https://orange-server.tail3e4997.ts.net:8443/billetes/" class="underline">demo HTTPS</a>
 </div>
-<div class="text-[9px] text-slate-400 text-right">Juan David · UNAL · Optimización 2026</div>
+</div>
+<div class="text-[9px] text-slate-400 text-right shrink-0">Juan David · UNAL<br/>Optimización 2026</div>
 </div>
 
 <!-- Notas: Dejar las referencias para consulta; no leerlas en voz alta. Cerrar con la demo o el repositorio. -->

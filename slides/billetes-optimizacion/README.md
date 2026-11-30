@@ -1,5 +1,8 @@
 # Deck — Optimización de un detector de billetes para baja visión
 
+- **Repositorio:** <https://github.com/juan-villota-b/reconocimiento-de-billetes>
+- **Demo HTTPS:** <https://orange-server.tail3e4997.ts.net:8443/billetes/>
+
 Presentación Slidev de 30 slides, organizada en cinco actos:
 
 1. **Contexto** — baja visión y estado del arte.

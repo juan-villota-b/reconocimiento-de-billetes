@@ -52,7 +52,7 @@ Leyenda: **✅ completado**, **🟡 pendiente**, **🔴 bloqueado**, **⚪ no ap
 | 39 | Contenedor `billetes-lab:1.0.0` no-root, read-only, 384 MB, 4 CPU y healthcheck | `docker ps` healthy; 28 pruebas pasan |
 | 40 | Documentar arquitectura, pipeline, validación, despliegue y decisiones | `pagina-web/docs/`; `odd/tasks/pagina-web-billetes.md` |
 | 41 | Añadir anatomía de pesos/kernels y sonda de activaciones (4 etapas) | `pagina-web/app/static/anatomia/`; `assets/models/billetes_probe.onnx`; `/anatomia` |
-| 42 | Desplegar en la Orange Pi con Caddy `/billetes/` y dejar solo `billetes-lab` | `http://orange-server.local/billetes/`; health 200; INT8 297–318 ms; TAM detenidos |
+| 42 | Desplegar en la Orange Pi con Caddy `/billetes/` y dejar solo `billetes-lab` | `https://orange-server.tail3e4997.ts.net:8443/billetes/` (HTTPS) y `http://orange-server.local/billetes/`; health 200; INT8 297–318 ms; TAM detenidos |
 | 43 | Descartar la poda: el podado 10 % con `C2f_v2` da 0.0024 y el conservador 0.6411 por un fallo del harness | `experiments/opt/pruned10/pruned10_val.json`; `experiments/opt/prune_ignore_c2f/` |
 | 44 | Implementar B2: cuantización mixta por bloques + resolución, NSGA-II y harness PTQ | `scripts/b2_common.py`; `scripts/b2_search.py`; `experiments/opt/b2/search.json` |
 | 45 | Medir B2 en PC: 9 políticas, mAP val, latencia, p95, RSS y tamaño | `experiments/opt/b2/results_384.json`; `experiments/opt/b2/bench_pc/` |

@@ -5,8 +5,8 @@ Detección, clasificación y conteo de **seis denominaciones de billetes colombi
 El trabajo no es una app comercial: es el estudio del **costo real de inferencia** y de cómo reducirlo sin salir de un presupuesto de precisión.
 
 - **Repositorio:** <https://github.com/juan-villota-b/reconocimiento-de-billetes>
-- **Demo web:** <http://orange-server.local/billetes/> (LAN) · <http://100.72.209.43/billetes/> (Tailscale)
-- **Demo HTTPS (funnel):** `https://orange-server.tail3e4997.ts.net:8443/billetes/` — ruta `/billetes` del Tailscale Funnel; ver [`docs/entorno/entorno.md`](docs/entorno/entorno.md)
+- **Demo web (HTTPS):** <https://orange-server.tail3e4997.ts.net:8443/billetes/>
+- **Demo LAN:** <http://orange-server.local/billetes/> · **Tailscale HTTP:** <http://100.72.209.43/billetes/>
 - **Diapositivas:** [`slides/billetes-optimizacion/slides.pdf`](slides/billetes-optimizacion/slides.pdf)
 - **Documentación:** [`docs/README.md`](docs/README.md)
 

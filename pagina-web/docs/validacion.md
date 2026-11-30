@@ -48,11 +48,11 @@ La paridad incluye el orden `clip → NMS` del CLI, el redondeo del letterbox y 
 | Capabilities | todas eliminadas |
 | `no-new-privileges` | activo |
 | Memoria | `mem_limit=384m`, `memory.max=402653184` |
-| CPU | `cpu.max=400000 100000` (4 CPU), `NanoCpus=4000000000` |
+| CPU | `cpu.max=800000 100000` (8 CPU), `NanoCpus=8000000000` |
 | Pids | 128 |
 | Puerto | `127.0.0.1:8012 → 8012/tcp` |
 | Cuerpo | 8 MB, 16 MP |
-| Sesiones | FP32 + INT8 precargadas a 4 hilos |
+| Sesiones | FP32 + INT8 precargadas a 4 hilos (default; selector 1/2/4/8) |
 
 Una corrida INT8 de `dos-billetes` dentro del contenedor:
 
@@ -66,7 +66,7 @@ Una corrida INT8 de `dos-billetes` dentro del contenedor:
 | CPU del proceso | 249.6 % (4 hilos) |
 | RSS | 207.5 MB |
 | cgroup | 174.3 / 402.7 MB |
-| Cuota | 4 CPU, 12 visibles |
+| Cuota | 8 CPU, 8 visibles; default 4 hilos |
 
 La inferencia INT8 es más lenta que FP32 **en este x86** (75 ms FP32 vs 94 ms
 INT8). Es el comportamiento esperado y la página lo dice: en la A55 con
@@ -81,6 +81,7 @@ el pipeline y la telemetría funcionan, no como benchmark.
 - Build arm64 nativo en la placa; contenedor `billetes-lab` **healthy**, único
   contenedor en ejecución. `tam-db`, `tam-rag` y `tam-labs` quedaron detenidos.
 - Caddy (host, no contenedor) sirve `/billetes/` en
+  `https://orange-server.tail3e4997.ts.net:8443/billetes/` (HTTPS),
   `http://orange-server.local/billetes/`, `http://192.168.0.240/billetes/` y
   `http://100.72.209.43/billetes/`.
 - La ruta se aplicó con `caddy validate` + `systemctl restart caddy`: el
@@ -109,7 +110,7 @@ los tres modelos (20 imágenes, ±1 px, ±1e-3).
 | CPU del proceso | 348 % (4 hilos, 1 núcleo = 100 %) |
 | RSS / cgroup | 250 MB / 224 de 402.7 MB |
 | Temperatura | 55.2 °C |
-| Cuota | 4 CPU; 8 visibles |
+| Cuota | 8 CPU; default 4 hilos |
 | Detecciones | 2; 105.000 COP |
 
 El **camino del modelo** del 384 es 141–145 ms, dentro del objetivo de ≤450 ms

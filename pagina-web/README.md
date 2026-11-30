@@ -12,9 +12,10 @@ disco.
 
 ![Workbench en el PC](evidence/workbench-pc.jpg)
 
-> **Estado:** desplegada en la **Orange Pi 4A** en
+> **Estado:** desplegada en la **Orange Pi 4A**:
+> `https://orange-server.tail3e4997.ts.net:8443/billetes/` (HTTPS, Tailscale Funnel),
 > `http://orange-server.local/billetes/` (LAN) o
-> `http://100.72.209.43/billetes/` (Tailscale). Solo `billetes-lab` está
+> `http://100.72.209.43/billetes/` (Tailscale HTTP). Solo `billetes-lab` está
 > corriendo; los contenedores TAM quedaron detenidos y Caddy sigue siendo un
 > servicio del host.
 
@@ -76,7 +77,7 @@ curl -s http://127.0.0.1:8012/health | jq
 ```
 
 El contenedor es único: `python:3.12-slim-bookworm`, usuario `65532`, rootfs de
-solo lectura, sin capabilities, `no-new-privileges`, 384 MB de RAM, 4 CPU, 128
+solo lectura, sin capabilities, `no-new-privileges`, 384 MB de RAM, 8 CPU, 128
 pids, puerto `127.0.0.1:8012`, healthcheck cada 30 s. La imagen pesa ~470 MB en x86_64 (la base de Python y ONNX Runtime dominan;
 16 MB son modelos). En arm64 puede variar.
 
@@ -152,8 +153,9 @@ pagina-web/
   pequeñas**: medido en la placa, un PNG RGB de 640×640 cuesta 157 ms y el JPEG
   11 ms; WebP es inviable (308–526 ms). Las activaciones se pasaron a JPEG para
   bajar el render de ~98 a ~73 ms.
-- **4 hilos por defecto**: el contenedor tiene cuota de 4 CPU. A 384 el modelo
-  tarda ~117 ms a 4 hilos; pedir 8 dentro del contenedor no ayuda y sube el p99.
+- **4 hilos por defecto, cuota de 8 CPU**: a 384 el modelo tarda ~115–118 ms a
+  4 hilos; 8 hilos da 104–199 ms, inestable, así que el selector ofrece 1/2/4/8
+  pero el valor por defecto es 4.
 - **La sonda de activaciones es aparte de la detección**: repite las primeras
   capas para mostrar los mapas; no dibuja cajas ni cambia el resultado. Es
   opcional con una casilla y su tiempo se muestra separado. A 384 la sonda sigue

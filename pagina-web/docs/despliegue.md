@@ -147,7 +147,7 @@ Abrir `http://orange-server/billetes/` en el navegador. En la página:
 
 - El dispositivo debe decir **Orange Pi 4A**.
 - El selector de hilos debe ofrecer 1, 2 y 4 (cuota del contenedor), no 8.
-- La etapa `system` debe mostrar `cpu.max` = 4 CPU, `memory.max` ≈ 402.7 MB,
+- La etapa `system` debe mostrar `cpu.max` = 8 CPU, `memory.max` ≈ 402.7 MB,
   temperatura y frecuencia si los montajes funcionaron.
 - Una imagen de 1600×1200 con INT8 a 4 hilos debe quedar en **≤ 450 ms
   totales** (inferencia de referencia: 266 ms).
@@ -157,7 +157,8 @@ Abrir `http://orange-server/billetes/` en el navegador. En la página:
 - Contenedor `billetes-lab` **healthy**, único contenedor en ejecución.
 - Caddy validó el Caddyfile y se aplicó con `systemctl restart caddy` (el
   `reload` falla por `admin off`). Backup: `/etc/caddy/Caddyfile.bak-billetes`.
-- `http://orange-server.local/billetes/`, `http://192.168.0.240/billetes/` y
+- `https://orange-server.tail3e4997.ts.net:8443/billetes/` (HTTPS, Tailscale Funnel),
+  `http://orange-server.local/billetes/`, `http://192.168.0.240/billetes/` y
   `http://100.72.209.43/billetes/` responden 200.
 - INT8 a 4 hilos: inferencia 297–318 ms; camino del modelo 330–417 ms; sonda
   163–167 ms; render 182–195 ms; página completa 703–844 ms; RSS 234 MB; cgroup

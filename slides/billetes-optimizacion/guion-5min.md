@@ -35,3 +35,8 @@
 - “La resolución aporta la mayor parte de la latencia; INT8 aporta el tamaño.”
 - “El control sin poda conservó el mAP; la poda no. Fue un fallo del harness.”
 - “La regla se fijó antes de ver resultados: latencia mínima sujeto a Δ.”
+
+## Recursos
+
+- Repositorio: <https://github.com/juan-villota-b/reconocimiento-de-billetes>
+- Demo HTTPS: <https://orange-server.tail3e4997.ts.net:8443/billetes/>
